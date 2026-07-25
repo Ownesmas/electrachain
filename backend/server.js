@@ -22,7 +22,7 @@ const allowedOrigins = [
     'http://localhost:3000',
     'http://localhost:5000',
     'https://electrachain.onrender.com',
-    'https://electrachain.onrender.com',  // Keep both for HTTPS
+    'https://electrachain.up.railway.app',
 ];
 
 // Socket.io CORS config
@@ -75,17 +75,17 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
 // ============================================
-// STATIC FILES - ✅ UPDATED
+// STATIC FILES
 // ============================================
 app.use('/uploads', express.static('uploads'));
 
-// ✅ Serve from current directory (backend)
+// ✅ Serve from current directory
 app.use(express.static(__dirname));
 
-// ✅ Serve from pages folder (where your HTML files are)
+// ✅ Serve from pages folder
 app.use(express.static(path.join(__dirname, 'pages')));
 
-// ✅ Also serve from parent directory (ElectraChain)
+// ✅ Also serve from parent directory
 app.use(express.static(path.join(__dirname, '..')));
 
 console.log(`📄 Static files served from: ${__dirname}`);
@@ -93,12 +93,12 @@ console.log(`📄 Pages folder: ${path.join(__dirname, 'pages')}`);
 console.log(`📄 Parent folder: ${path.join(__dirname, '..')}`);
 
 // ============================================
-// ROUTES
+// ROUTES - ✅ FIXED with correct paths
 // ============================================
-const userRoutes = require('./routes/userRoutes');
-const adminRoutes = require('./routes/adminRoutes');
-const staffRoutes = require('./routes/staffRoutes');
-const chatRoutes = require('./routes/chatRoutes');
+const userRoutes = require('./backend/routes/userRoutes');
+const adminRoutes = require('./backend/routes/adminRoutes');
+const staffRoutes = require('./backend/routes/staffRoutes');
+const chatRoutes = require('./backend/routes/chatRoutes');
 
 app.use('/api/users', userRoutes);
 app.use('/api/admin', adminRoutes);
@@ -137,9 +137,9 @@ app.get('/api/health', (req, res) => {
 });
 
 // ============================================
-// SOCKET.IO - REAL-TIME CHAT
+// SOCKET.IO - REAL-TIME CHAT - ✅ FIXED
 // ============================================
-const ChatModel = require('./models/ChatModel');
+const ChatModel = require('./backend/models/ChatModel');
 const jwt = require('jsonwebtoken');
 
 io.use((socket, next) => {
