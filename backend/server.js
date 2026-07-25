@@ -1,4 +1,4 @@
-// backend/server.js
+// server.js (IN PROJECT ROOT)
 require('dotenv').config();
 const express = require('express');
 const cors = require('cors');
@@ -11,12 +11,8 @@ const app = express();
 const server = http.createServer(app);
 
 // ============================================
-// ENVIRONMENT & CORS - PRODUCTION READY
+// ENVIRONMENT & CORS
 // ============================================
-const isProduction = process.env.NODE_ENV === 'production';
-const FRONTEND_URL = process.env.FRONTEND_URL || 'http://localhost:5500';
-
-// Allowed origins for CORS
 const allowedOrigins = [
     'http://localhost:5500',
     'http://localhost:3000',
@@ -25,11 +21,9 @@ const allowedOrigins = [
     'https://electrachain.up.railway.app',
 ];
 
-// Socket.io CORS config
 const io = socketIo(server, {
     cors: {
         origin: function (origin, callback) {
-            // Allow requests with no origin (like mobile apps or curl requests)
             if (!origin) return callback(null, true);
             if (allowedOrigins.indexOf(origin) !== -1) {
                 callback(null, true);
@@ -54,11 +48,10 @@ if (!fs.existsSync(uploadsDir)) {
 }
 
 // ============================================
-// MIDDLEWARE - CORS
+// MIDDLEWARE
 // ============================================
 app.use(cors({
     origin: function (origin, callback) {
-        // Allow requests with no origin (like mobile apps or curl requests)
         if (!origin) return callback(null, true);
         if (allowedOrigins.indexOf(origin) !== -1) {
             callback(null, true);
@@ -78,27 +71,19 @@ app.use(express.urlencoded({ extended: true }));
 // STATIC FILES
 // ============================================
 app.use('/uploads', express.static('uploads'));
-
-// ✅ Serve from current directory
 app.use(express.static(__dirname));
-
-// ✅ Serve from pages folder
-app.use(express.static(path.join(__dirname, 'pages')));
-
-// ✅ Also serve from parent directory
-app.use(express.static(path.join(__dirname, '..')));
+app.use(express.static(path.join(__dirname, 'backend/pages')));
 
 console.log(`📄 Static files served from: ${__dirname}`);
-console.log(`📄 Pages folder: ${path.join(__dirname, 'pages')}`);
-console.log(`📄 Parent folder: ${path.join(__dirname, '..')}`);
+console.log(`📄 Pages folder: ${path.join(__dirname, 'backend/pages')}`);
 
 // ============================================
-// ROUTES - ✅ FIXED (NO 'backend/' prefix)
+// ROUTES - ✅ FIXED (with 'backend/' prefix)
 // ============================================
-const userRoutes = require('./routes/userRoutes');
-const adminRoutes = require('./routes/adminRoutes');
-const staffRoutes = require('./routes/staffRoutes');
-const chatRoutes = require('./routes/chatRoutes');
+const userRoutes = require('./backend/routes/userRoutes');
+const adminRoutes = require('./backend/routes/adminRoutes');
+const staffRoutes = require('./backend/routes/staffRoutes');
+const chatRoutes = require('./backend/routes/chatRoutes');
 
 app.use('/api/users', userRoutes);
 app.use('/api/admin', adminRoutes);
@@ -137,9 +122,9 @@ app.get('/api/health', (req, res) => {
 });
 
 // ============================================
-// SOCKET.IO - REAL-TIME CHAT - ✅ FIXED
+// SOCKET.IO - REAL-TIME CHAT
 // ============================================
-const ChatModel = require('./models/ChatModel');
+const ChatModel = require('./backend/models/ChatModel');
 const jwt = require('jsonwebtoken');
 
 io.use((socket, next) => {
@@ -162,18 +147,12 @@ io.use((socket, next) => {
 io.on('connection', (socket) => {
     console.log(`🔌 User connected: ${socket.userId} (${socket.userRole})`);
     
-    // Join a room for this user
     socket.join(`user_${socket.userId}`);
     socket.join(`role_${socket.userRole}`);
     
-    // ============================================
-    // SEND MESSAGE
-    // ============================================
     socket.on('send_message', async (data) => {
         try {
             const { receiverId, receiverRole, message } = data;
-            
-            // Save to database
             const saved = await ChatModel.sendMessage(
                 socket.userId,
                 socket.userRole,
@@ -181,22 +160,16 @@ io.on('connection', (socket) => {
                 receiverRole,
                 message
             );
-            
-            // Emit to sender
             socket.emit('message_sent', {
                 ...saved,
                 sender_name: socket.userName,
                 created_at: new Date()
             });
-            
-            // Emit to receiver
             io.to(`user_${receiverId}`).emit('new_message', {
                 ...saved,
                 sender_name: socket.userName,
                 created_at: new Date()
             });
-            
-            // Also emit to receiver's role room
             io.to(`role_${receiverRole}`).emit('new_message_notification', {
                 sender_id: socket.userId,
                 sender_name: socket.userName,
@@ -205,16 +178,12 @@ io.on('connection', (socket) => {
                 receiver_id: receiverId,
                 receiver_role: receiverRole
             });
-            
         } catch (error) {
             console.error('Send message error:', error);
             socket.emit('message_error', { error: 'Failed to send message' });
         }
     });
     
-    // ============================================
-    // TYPING INDICATOR
-    // ============================================
     socket.on('typing', (data) => {
         const { receiverId, isTyping } = data;
         io.to(`user_${receiverId}`).emit('user_typing', {
@@ -224,9 +193,6 @@ io.on('connection', (socket) => {
         });
     });
     
-    // ============================================
-    // MARK AS READ
-    // ============================================
     socket.on('mark_read', async (data) => {
         try {
             const { otherUserId, otherUserRole } = data;
@@ -236,7 +202,6 @@ io.on('connection', (socket) => {
                 otherUserId,
                 otherUserRole
             );
-            
             if (count > 0) {
                 io.to(`user_${otherUserId}`).emit('messages_read', {
                     reader_id: socket.userId,
@@ -249,9 +214,6 @@ io.on('connection', (socket) => {
         }
     });
     
-    // ============================================
-    // DISCONNECT
-    // ============================================
     socket.on('disconnect', () => {
         console.log(`🔌 User disconnected: ${socket.userId}`);
     });
@@ -312,36 +274,7 @@ server.listen(PORT, () => {
     console.log(`📁 Uploads: http://localhost:${PORT}/uploads`);
     console.log(`💬 Chat: Socket.io running on ws://localhost:${PORT}`);
     console.log(`🔄 Mode: ${process.env.NODE_ENV || 'development'}`);
-    console.log(`📄 Static files served from: ${__dirname}`);
-    console.log(`📄 Pages folder: ${path.join(__dirname, 'pages')}`);
     console.log('='.repeat(50));
-});
-
-// ============================================
-// GRACEFUL SHUTDOWN
-// ============================================
-process.on('SIGTERM', () => {
-    console.log('SIGTERM received, shutting down gracefully...');
-    server.close(() => {
-        console.log('Server closed');
-        process.exit(0);
-    });
-});
-
-process.on('SIGINT', () => {
-    console.log('SIGINT received, shutting down gracefully...');
-    server.close(() => {
-        console.log('Server closed');
-        process.exit(0);
-    });
-});
-
-process.on('uncaughtException', (err) => {
-    console.error('Uncaught Exception:', err);
-});
-
-process.on('unhandledRejection', (reason, promise) => {
-    console.error('Unhandled Rejection at:', promise, 'reason:', reason);
 });
 
 module.exports = app;
