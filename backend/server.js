@@ -93,12 +93,12 @@ console.log(`📄 Pages folder: ${path.join(__dirname, 'pages')}`);
 console.log(`📄 Parent folder: ${path.join(__dirname, '..')}`);
 
 // ============================================
-// ROUTES - ✅ FIXED with correct paths
+// ROUTES - ✅ FIXED (NO 'backend/' prefix)
 // ============================================
-const userRoutes = require('./backend/routes/userRoutes');
-const adminRoutes = require('./backend/routes/adminRoutes');
-const staffRoutes = require('./backend/routes/staffRoutes');
-const chatRoutes = require('./backend/routes/chatRoutes');
+const userRoutes = require('./routes/userRoutes');
+const adminRoutes = require('./routes/adminRoutes');
+const staffRoutes = require('./routes/staffRoutes');
+const chatRoutes = require('./routes/chatRoutes');
 
 app.use('/api/users', userRoutes);
 app.use('/api/admin', adminRoutes);
@@ -139,7 +139,7 @@ app.get('/api/health', (req, res) => {
 // ============================================
 // SOCKET.IO - REAL-TIME CHAT - ✅ FIXED
 // ============================================
-const ChatModel = require('./backend/models/ChatModel');
+const ChatModel = require('./models/ChatModel');
 const jwt = require('jsonwebtoken');
 
 io.use((socket, next) => {
