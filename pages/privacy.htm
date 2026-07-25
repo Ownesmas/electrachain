@@ -1,0 +1,1437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Policy | ElecraChain Blockchain Cabling System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* ===== RESET & BASE ===== */
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary: #00d4ff;
+    --primary-glow: rgba(0, 212, 255, 0.3);
+    --secondary: #8b5cf6;
+    --secondary-glow: rgba(139, 92, 246, 0.3);
+    --accent-green: #00ff88;
+    --accent-orange: #ff8c00;
+    --bg-dark: #0a0e1a;
+    --bg-card: rgba(15, 20, 40, 0.8);
+    --bg-card-hover: rgba(20, 30, 60, 0.9);
+    --border-color: rgba(0, 212, 255, 0.15);
+    --border-hover: rgba(0, 212, 255, 0.4);
+    --text-primary: #e8eaf6;
+    --text-secondary: #a0a8c8;
+    --text-muted: #6b7280;
+    --font-display: 'Orbitron', sans-serif;
+    --font-body: 'Inter', sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-body);
+    background: var(--bg-dark);
+    color: var(--text-primary);
+    line-height: 1.7;
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+}
+
+a {
+    color: var(--primary);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+a:hover {
+    color: var(--accent-green);
+}
+
+ul {
+    list-style: none;
+}
+
+/* ===== PARTICLE CANVAS ===== */
+#particleCanvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* ===== BLOCKCHAIN GRID ===== */
+.blockchain-grid {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+    background-image:
+        linear-gradient(rgba(0, 212, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 212, 255, 0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+}
+
+/* ===== FLOATING NODES ===== */
+.floating-nodes {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.node {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--primary);
+    box-shadow: 0 0 10px var(--primary-glow), 0 0 20px var(--primary-glow);
+    animation: floatNode 20s infinite ease-in-out;
+}
+
+.node-1 {
+    top: 20%;
+    left: 10%;
+    animation-delay: 0s;
+    animation-duration: 25s;
+}
+
+.node-2 {
+    top: 60%;
+    left: 80%;
+    animation-delay: -5s;
+    animation-duration: 30s;
+    background: var(--secondary);
+    box-shadow: 0 0 10px var(--secondary-glow), 0 0 20px var(--secondary-glow);
+}
+
+.node-3 {
+    top: 80%;
+    left: 30%;
+    animation-delay: -10s;
+    animation-duration: 22s;
+    background: var(--accent-green);
+    box-shadow: 0 0 10px rgba(0, 255, 136, 0.3), 0 0 20px rgba(0, 255, 136, 0.2);
+}
+
+@keyframes floatNode {
+    0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.6; }
+    25% { transform: translate(100px, -50px) scale(1.2); opacity: 1; }
+    50% { transform: translate(-50px, 100px) scale(0.8); opacity: 0.4; }
+    75% { transform: translate(80px, 60px) scale(1.1); opacity: 0.8; }
+}
+
+/* ===== NAVBAR ===== */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 2rem;
+    background: rgba(10, 14, 26, 0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border-color);
+    transition: all 0.3s ease;
+}
+
+.navbar.scrolled {
+    padding: 0.7rem 2rem;
+    background: rgba(10, 14, 26, 0.95);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+}
+
+.nav-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.logo-icon {
+    width: 40px;
+    height: 40px;
+}
+
+.logo-icon svg {
+    width: 100%;
+    height: 100%;
+}
+
+.brand-text {
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    letter-spacing: 2px;
+}
+
+.brand-text .highlight {
+    color: var(--primary);
+    text-shadow: 0 0 10px var(--primary-glow);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+}
+
+.nav-link {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    transition: all 0.3s ease;
+    position: relative;
+    padding: 0.3rem 0;
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--primary), var(--secondary));
+    transition: width 0.3s ease;
+}
+
+.nav-link:hover {
+    color: var(--text-primary);
+}
+
+.nav-link:hover::after {
+    width: 100%;
+}
+
+.nav-user {
+    display: flex;
+    align-items: center;
+}
+
+.btn-contact {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.6rem 1.4rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--bg-dark);
+    background: linear-gradient(135deg, var(--primary), var(--accent-green));
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 212, 255, 0.3);
+}
+
+.btn-contact:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 25px rgba(0, 212, 255, 0.5);
+    color: var(--bg-dark);
+}
+
+/* ===== MAIN CONTENT ===== */
+.privacy-main {
+    position: relative;
+    z-index: 1;
+    padding-top: 100px;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding-left: 2rem;
+    padding-right: 2rem;
+}
+
+/* ===== PAGE HEADER ===== */
+.page-header {
+    text-align: center;
+    padding: 3rem 0 4rem;
+    position: relative;
+}
+
+.header-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: rgba(0, 212, 255, 0.1);
+    border: 2px solid var(--primary);
+    color: var(--primary);
+    margin-bottom: 1.5rem;
+    animation: pulse 3s infinite ease-in-out;
+}
+
+@keyframes pulse {
+    0%, 100% { box-shadow: 0 0 0 0 var(--primary-glow); }
+    50% { box-shadow: 0 0 30px 10px var(--primary-glow); }
+}
+
+.page-title {
+    font-family: var(--font-display);
+    font-size: 3rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, var(--primary), var(--secondary), var(--accent-green));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 0.75rem;
+    letter-spacing: 2px;
+}
+
+.page-subtitle {
+    font-size: 1.1rem;
+    color: var(--text-secondary);
+    max-width: 500px;
+    margin: 0 auto 1rem;
+}
+
+.last-updated {
+    display: inline-block;
+    padding: 0.4rem 1rem;
+    background: rgba(139, 92, 246, 0.1);
+    border: 1px solid rgba(139, 92, 246, 0.3);
+    border-radius: 20px;
+    font-size: 0.8rem;
+    color: var(--secondary);
+    font-weight: 500;
+}
+
+/* ===== POLICY CONTENT LAYOUT ===== */
+.policy-content {
+    display: grid;
+    grid-template-columns: 250px 1fr;
+    gap: 3rem;
+    padding-bottom: 4rem;
+}
+
+/* ===== TABLE OF CONTENTS SIDEBAR ===== */
+.toc-sidebar {
+    position: sticky;
+    top: 100px;
+    height: fit-content;
+    padding: 1.5rem;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    backdrop-filter: blur(10px);
+}
+
+.toc-title {
+    font-family: var(--font-display);
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--primary);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 1rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.toc-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.toc-link {
+    display: block;
+    padding: 0.5rem 0.75rem;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    border-radius: 8px;
+    border-left: 3px solid transparent;
+    transition: all 0.3s ease;
+}
+
+.toc-link:hover {
+    color: var(--text-primary);
+    background: rgba(0, 212, 255, 0.05);
+    border-left-color: var(--primary);
+}
+
+.toc-link.active {
+    color: var(--primary);
+    background: rgba(0, 212, 255, 0.08);
+    border-left-color: var(--primary);
+    font-weight: 600;
+}
+
+/* ===== POLICY SECTIONS ===== */
+.policy-sections {
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+}
+
+.policy-section {
+    padding: 2.5rem;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+    transition: all 0.3s ease;
+    opacity: 0;
+    transform: translateY(30px);
+    animation: fadeInUp 0.6s ease forwards;
+}
+
+.policy-section:nth-child(1) { animation-delay: 0.1s; }
+.policy-section:nth-child(2) { animation-delay: 0.2s; }
+.policy-section:nth-child(3) { animation-delay: 0.3s; }
+.policy-section:nth-child(4) { animation-delay: 0.4s; }
+.policy-section:nth-child(5) { animation-delay: 0.5s; }
+.policy-section:nth-child(6) { animation-delay: 0.6s; }
+
+@keyframes fadeInUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.policy-section:hover {
+    border-color: var(--border-hover);
+    box-shadow: 0 10px 40px rgba(0, 212, 255, 0.05);
+}
+
+.section-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background: rgba(0, 212, 255, 0.1);
+    color: var(--primary);
+    margin-bottom: 1.25rem;
+}
+
+.section-icon svg {
+    width: 24px;
+    height: 24px;
+}
+
+.section-icon.green {
+    background: rgba(0, 255, 136, 0.1);
+    color: var(--accent-green);
+}
+
+.section-icon.purple {
+    background: rgba(139, 92, 246, 0.1);
+    color: var(--secondary);
+}
+
+.section-icon.orange {
+    background: rgba(255, 140, 0, 0.1);
+    color: var(--accent-orange);
+}
+
+.policy-section h2 {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 0.75rem;
+    letter-spacing: 1px;
+}
+
+.section-intro {
+    font-size: 1rem;
+    color: var(--text-secondary);
+    margin-bottom: 1.5rem;
+    line-height: 1.8;
+}
+
+/* ===== POLICY CARDS ===== */
+.policy-card {
+    padding: 1.5rem;
+    background: rgba(0, 212, 255, 0.03);
+    border: 1px solid rgba(0, 212, 255, 0.1);
+    border-radius: 12px;
+    margin-bottom: 1rem;
+    transition: all 0.3s ease;
+}
+
+.policy-card:hover {
+    background: rgba(0, 212, 255, 0.06);
+    border-color: rgba(0, 212, 255, 0.2);
+}
+
+.policy-card h4 {
+    font-family: var(--font-display);
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--primary);
+    margin-bottom: 1rem;
+    letter-spacing: 1px;
+}
+
+.policy-card ul {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+.policy-card li {
+    position: relative;
+    padding-left: 1.5rem;
+    font-size: 0.92rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+}
+
+.policy-card li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.6rem;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--primary);
+    box-shadow: 0 0 6px var(--primary-glow);
+}
+
+.policy-card li strong {
+    color: var(--text-primary);
+}
+
+/* ===== HIGHLIGHT BOX ===== */
+.highlight-box {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1.25rem 1.5rem;
+    background: rgba(0, 212, 255, 0.05);
+    border: 1px solid rgba(0, 212, 255, 0.2);
+    border-radius: 12px;
+    margin-top: 1.5rem;
+}
+
+.highlight-box.warning {
+    background: rgba(255, 140, 0, 0.05);
+    border-color: rgba(255, 140, 0, 0.2);
+}
+
+.highlight-icon {
+    font-size: 1.5rem;
+    flex-shrink: 0;
+}
+
+.highlight-box p {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    line-height: 1.7;
+}
+
+.highlight-box p strong {
+    color: var(--text-primary);
+}
+
+/* ===== BLOCKCHAIN VISUAL ===== */
+.blockchain-visual {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: 2rem;
+    padding: 2rem;
+    background: rgba(139, 92, 246, 0.03);
+    border: 1px solid rgba(139, 92, 246, 0.15);
+    border-radius: 12px;
+}
+
+.chain-block {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 1rem 1.5rem;
+    background: rgba(0, 212, 255, 0.05);
+    border: 1px solid rgba(0, 212, 255, 0.2);
+    border-radius: 10px;
+    transition: all 0.3s ease;
+}
+
+.chain-block.active {
+    background: rgba(0, 212, 255, 0.1);
+    border-color: var(--primary);
+    box-shadow: 0 0 20px var(--primary-glow);
+}
+
+.block-label {
+    font-family: var(--font-display);
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    letter-spacing: 1px;
+}
+
+.block-hash {
+    font-size: 0.7rem;
+    color: var(--primary);
+    font-family: monospace;
+}
+
+.chain-arrow {
+    font-size: 1.5rem;
+    color: var(--primary);
+    animation: arrowPulse 2s infinite ease-in-out;
+}
+
+@keyframes arrowPulse {
+    0%, 100% { opacity: 0.5; transform: translateX(0); }
+    50% { opacity: 1; transform: translateX(5px); }
+}
+
+/* ===== RIGHTS GRID ===== */
+.rights-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.right-card {
+    padding: 1.5rem;
+    background: rgba(0, 212, 255, 0.03);
+    border: 1px solid rgba(0, 212, 255, 0.1);
+    border-radius: 12px;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.right-card:hover {
+    background: rgba(0, 212, 255, 0.06);
+    border-color: rgba(0, 212, 255, 0.25);
+    transform: translateY(-3px);
+}
+
+.right-icon {
+    font-size: 2rem;
+    margin-bottom: 0.75rem;
+}
+
+.right-card h4 {
+    font-family: var(--font-display);
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 0.5rem;
+    letter-spacing: 1px;
+}
+
+.right-card p {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    line-height: 1.5;
+}
+
+/* ===== CONSENT NOTE ===== */
+.consent-note {
+    margin-top: 1.5rem;
+    padding: 1rem 1.5rem;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    border-left: 3px solid var(--secondary);
+    background: rgba(139, 92, 246, 0.03);
+    border-radius: 0 8px 8px 0;
+}
+
+/* ===== CONTACT INFO CARD ===== */
+.contact-info-card {
+    padding: 1.5rem;
+    background: rgba(0, 255, 136, 0.03);
+    border: 1px solid rgba(0, 255, 136, 0.15);
+    border-radius: 12px;
+    margin-bottom: 1.5rem;
+}
+
+.contact-row {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid rgba(0, 255, 136, 0.08);
+}
+
+.contact-row:last-child {
+    border-bottom: none;
+}
+
+.contact-label {
+    font-family: var(--font-display);
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--accent-green);
+    letter-spacing: 1px;
+    min-width: 80px;
+}
+
+.contact-value {
+    font-size: 0.92rem;
+    color: var(--text-secondary);
+}
+
+.contact-value a {
+    color: var(--primary);
+}
+
+/* ===== CTA BOX ===== */
+.cta-box {
+    text-align: center;
+    padding: 2rem;
+    background: linear-gradient(135deg, rgba(0, 212, 255, 0.05), rgba(139, 92, 246, 0.05));
+    border: 1px solid rgba(0, 212, 255, 0.15);
+    border-radius: 12px;
+}
+
+.cta-box p {
+    font-size: 1rem;
+    color: var(--text-secondary);
+    margin-bottom: 1rem;
+}
+
+.btn-contact-link {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.75rem 2rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--bg-dark);
+    background: linear-gradient(135deg, var(--primary), var(--accent-green));
+    border-radius: 10px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 20px rgba(0, 212, 255, 0.3);
+}
+
+.btn-contact-link:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(0, 212, 255, 0.5);
+    color: var(--bg-dark);
+}
+
+/* ===== FOOTER ===== */
+.footer {
+    position: relative;
+    z-index: 1;
+    padding: 2rem;
+    border-top: 1px solid var(--border-color);
+    background: rgba(10, 14, 26, 0.9);
+    backdrop-filter: blur(10px);
+}
+
+.footer-content {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.footer-content p {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+.footer-links {
+    display: flex;
+    gap: 1.5rem;
+}
+
+.footer-links a {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    transition: color 0.3s ease;
+}
+
+.footer-links a:hover {
+    color: var(--primary);
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1024px) {
+    .policy-content {
+        grid-template-columns: 1fr;
+    }
+
+    .toc-sidebar {
+        position: relative;
+        top: 0;
+    }
+
+    .toc-nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+    }
+
+    .toc-link {
+        border-left: none;
+        border-bottom: 2px solid transparent;
+        padding: 0.4rem 0.75rem;
+    }
+
+    .toc-link.active {
+        border-left: none;
+        border-bottom-color: var(--primary);
+    }
+}
+
+@media (max-width: 768px) {
+    .navbar {
+        padding: 0.75rem 1rem;
+    }
+
+    .nav-links {
+        display: none;
+    }
+
+    .page-title {
+        font-size: 2rem;
+    }
+
+    .privacy-main {
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+
+    .policy-section {
+        padding: 1.5rem;
+    }
+
+    .rights-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .blockchain-visual {
+        flex-direction: column;
+    }
+
+    .chain-arrow {
+        transform: rotate(90deg);
+    }
+
+    @keyframes arrowPulse {
+        0%, 100% { opacity: 0.5; transform: rotate(90deg) translateX(0); }
+        50% { opacity: 1; transform: rotate(90deg) translateX(5px); }
+    }
+
+    .footer-content {
+        flex-direction: column;
+        gap: 1rem;
+        text-align: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .page-title {
+        font-size: 1.6rem;
+    }
+
+    .brand-text {
+        font-size: 1rem;
+    }
+
+    .policy-section h2 {
+        font-size: 1.2rem;
+    }
+
+    .toc-sidebar {
+        padding: 1rem;
+    }
+
+    .toc-nav {
+        gap: 0.25rem;
+    }
+
+    .toc-link {
+        font-size: 0.75rem;
+        padding: 0.3rem 0.5rem;
+    }
+}
+    </style>
+</head>
+<body>
+    <canvas id="particleCanvas"></canvas>
+    <div class="blockchain-grid"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-brand">
+            <div class="logo-icon">
+                <svg viewBox="0 0 40 40" fill="none">
+                    <path d="M20 2L35 10V30L20 38L5 30V10L20 2Z" stroke="url(#grad1)" stroke-width="2" fill="none"/>
+                    <path d="M20 8L30 13V27L20 32L10 27V13L20 8Z" stroke="url(#grad2)" stroke-width="1.5" fill="none"/>
+                    <circle cx="20" cy="20" r="4" fill="url(#grad3)"/>
+                    <defs>
+                        <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#00d4ff"/>
+                            <stop offset="100%" style="stop-color:#8b5cf6"/>
+                        </linearGradient>
+                        <linearGradient id="grad2" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#00ff88"/>
+                            <stop offset="100%" style="stop-color:#00d4ff"/>
+                        </linearGradient>
+                        <radialGradient id="grad3">
+                            <stop offset="0%" style="stop-color:#00d4ff"/>
+                            <stop offset="100%" style="stop-color:#8b5cf6"/>
+                        </radialGradient>
+                    </defs>
+                </svg>
+            </div>
+            <span class="brand-text">Electra<span class="highlight">Chain</span></span>
+        </div>
+        <div class="nav-links">
+            <a href="index.html" class="nav-link">Home</a>
+            <a href="about.html" class="nav-link">About</a>
+            <a href="contact.html" class="nav-link">Contact</a>
+        </div>
+        <div class="nav-user">
+            <a href="contact.html" class="btn-contact">Get Support</a>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="privacy-main">
+        <section class="page-header">
+            <div class="header-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="48" height="48">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                </svg>
+            </div>
+            <h1 class="page-title">Privacy Policy</h1>
+            <p class="page-subtitle">How we collect, use, and protect your data</p>
+            <div class="last-updated">Last Updated: July 20, 2026</div>
+        </section>
+
+        <div class="policy-content">
+            <!-- Table of Contents -->
+            <aside class="toc-sidebar">
+                <h3 class="toc-title">Contents</h3>
+                <nav class="toc-nav">
+                    <a href="#data-collection" class="toc-link active">Data Collection</a>
+                    <a href="#data-usage" class="toc-link">Data Usage &amp; Storage</a>
+                    <a href="#blockchain-security" class="toc-link">Blockchain Security</a>
+                    <a href="#user-rights" class="toc-link">Your Rights</a>
+                    <a href="#consent" class="toc-link">Consent</a>
+                    <a href="#contact-privacy" class="toc-link">Contact Us</a>
+                </nav>
+            </aside>
+
+            <!-- Policy Sections -->
+            <div class="policy-sections">
+                <section class="policy-section" id="data-collection">
+                    <div class="section-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                            <polyline points="17 8 12 3 7 8"/>
+                            <line x1="12" y1="3" x2="12" y2="15"/>
+                        </svg>
+                    </div>
+                    <h2>1. Data Collection</h2>
+                    <p class="section-intro">We collect only the information necessary to process your electricity connection application.</p>
+                    
+                    <div class="policy-card">
+                        <h4>Personal Information</h4>
+                        <ul>
+                            <li>Full name and contact details (email, phone number)</li>
+                            <li>National Registration Card (NRC) number</li>
+                            <li>Physical address and property details</li>
+                            <li>Account credentials (username and encrypted password)</li>
+                        </ul>
+                    </div>
+
+                    <div class="policy-card">
+                        <h4>Documents</h4>
+                        <ul>
+                            <li>National ID card (scanned copy)</li>
+                            <li>Proof of property ownership / Title Deed</li>
+                            <li>Approved building plans</li>
+                            <li>Any additional supporting documents you choose to upload</li>
+                        </ul>
+                    </div>
+
+                    <div class="policy-card">
+                        <h4>Technical Data</h4>
+                        <ul>
+                            <li>IP address and browser information</li>
+                            <li>Login timestamps and session data</li>
+                            <li>Application interaction logs</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <section class="policy-section" id="data-usage">
+                    <div class="section-icon green">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <ellipse cx="12" cy="5" rx="9" ry="3"/>
+                            <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/>
+                            <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/>
+                        </svg>
+                    </div>
+                    <h2>2. Data Usage &amp; Storage</h2>
+                    <p class="section-intro">Your data is used exclusively for processing and managing your electricity connection applications.</p>
+
+                    <div class="policy-card">
+                        <h4>How We Use Your Data</h4>
+                        <ul>
+                            <li>Processing and reviewing your electricity connection applications</li>
+                            <li>Verifying document authenticity through blockchain technology</li>
+                            <li>Communicating application status updates</li>
+                            <li>Improving our services and user experience</li>
+                            <li>Complying with legal and regulatory requirements</li>
+                        </ul>
+                    </div>
+
+                    <div class="policy-card">
+                        <h4>Data Storage</h4>
+                        <ul>
+                            <li>Personal data is stored in encrypted databases with restricted access</li>
+                            <li>Document hashes are stored permanently on the blockchain</li>
+                            <li>Original documents are stored in secure, encrypted cloud storage</li>
+                            <li>Data retention period: Active accounts - indefinitely; Inactive accounts - 5 years</li>
+                        </ul>
+                    </div>
+
+                    <div class="highlight-box">
+                        <div class="highlight-icon">&#x1F512;</div>
+                        <p><strong>Important:</strong> We never sell, rent, or share your personal information with third parties for marketing purposes.</p>
+                    </div>
+                </section>
+
+                <section class="policy-section" id="blockchain-security">
+                    <div class="section-icon purple">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+                        </svg>
+                    </div>
+                    <h2>3. Blockchain Document Security</h2>
+                    <p class="section-intro">Our blockchain implementation provides the highest level of document security and verification.</p>
+
+                    <div class="policy-card">
+                        <h4>How Blockchain Protects Your Documents</h4>
+                        <ul>
+                            <li><strong>Cryptographic Hashing:</strong> Each document is processed through SHA-256 algorithm to create a unique digital fingerprint</li>
+                            <li><strong>Immutable Records:</strong> Once recorded on the blockchain, document hashes cannot be altered or deleted</li>
+                            <li><strong>Decentralized Verification:</strong> Multiple nodes verify the integrity of each record</li>
+                            <li><strong>Tamper Detection:</strong> Any modification to original documents will produce a different hash, immediately flagging tampering</li>
+                        </ul>
+                    </div>
+
+                    <div class="policy-card">
+                        <h4>What Is NOT Stored on Blockchain</h4>
+                        <ul>
+                            <li>Your actual documents (only their cryptographic hashes)</li>
+                            <li>Personal identifying information</li>
+                            <li>Passwords or authentication credentials</li>
+                            <li>Financial or payment information</li>
+                        </ul>
+                    </div>
+
+                    <div class="blockchain-visual">
+                        <div class="chain-block">
+                            <span class="block-label">Document</span>
+                            <span class="block-hash">SHA-256</span>
+                        </div>
+                        <div class="chain-arrow">&#x2192;</div>
+                        <div class="chain-block active">
+                            <span class="block-label">Hash</span>
+                            <span class="block-hash">0x7f3a...</span>
+                        </div>
+                        <div class="chain-arrow">&#x2192;</div>
+                        <div class="chain-block">
+                            <span class="block-label">Blockchain</span>
+                            <span class="block-hash">Immutable</span>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="policy-section" id="user-rights">
+                    <div class="section-icon orange">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                            <circle cx="12" cy="7" r="4"/>
+                        </svg>
+                    </div>
+                    <h2>4. Your Rights</h2>
+                    <p class="section-intro">You have full control over your personal data within our system.</p>
+
+                    <div class="rights-grid">
+                        <div class="right-card">
+                            <div class="right-icon">&#x1F441;</div>
+                            <h4>Right to Access</h4>
+                            <p>Request a copy of all personal data we hold about you at any time.</p>
+                        </div>
+                        <div class="right-card">
+                            <div class="right-icon">&#x270F;&#xFE0F;</div>
+                            <h4>Right to Rectification</h4>
+                            <p>Request correction of any inaccurate or incomplete personal data.</p>
+                        </div>
+                        <div class="right-card">
+                            <div class="right-icon">&#x1F5D1;&#xFE0F;</div>
+                            <h4>Right to Erasure</h4>
+                            <p>Request deletion of your personal data (blockchain hashes are permanent).</p>
+                        </div>
+                        <div class="right-card">
+                            <div class="right-icon">&#x1F6AB;</div>
+                            <h4>Right to Restrict</h4>
+                            <p>Request limitation of processing of your personal data.</p>
+                        </div>
+                    </div>
+
+                    <div class="highlight-box warning">
+                        <div class="highlight-icon">&#x26A0;&#xFE0F;</div>
+                        <p><strong>Note:</strong> Blockchain records are immutable by design. While we can delete your personal data from our databases, cryptographic hashes stored on the blockchain cannot be removed. These hashes alone cannot be used to reconstruct your original documents.</p>
+                    </div>
+                </section>
+
+                <section class="policy-section" id="consent">
+                    <div class="section-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                            <polyline points="22 4 12 14.01 9 11.01"/>
+                        </svg>
+                    </div>
+                    <h2>5. Consent</h2>
+                    <p class="section-intro">By using the ElectraChain platform, you consent to the following:</p>
+
+                    <div class="policy-card">
+                        <ul>
+                            <li>Collection and processing of your personal data as described in this policy</li>
+                            <li>Storage of document hashes on the blockchain for verification purposes</li>
+                            <li>Use of your data for application processing and communication</li>
+                            <li>Sharing of application data with authorized ZESCO staff for review</li>
+                        </ul>
+                    </div>
+
+                    <p class="consent-note">You may withdraw your consent at any time by contacting our support team. Withdrawal of consent may affect our ability to process your applications.</p>
+                </section>
+
+                <section class="policy-section" id="contact-privacy">
+                    <div class="section-icon green">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                            <polyline points="22,6 12,13 2,6"/>
+                        </svg>
+                    </div>
+                    <h2>6. Contact Us</h2>
+                    <p class="section-intro">For any privacy-related questions or requests, please contact our Data Protection Officer:</p>
+
+                    <div class="contact-info-card">
+                        <div class="contact-row">
+                            <span class="contact-label">Email:</span>
+                            <span class="contact-value"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="e090928996818399a09a8593838f838881898ece838fce9a8d">[email&#160;protected]</a></span>
+                        </div>
+                        <div class="contact-row">
+                            <span class="contact-label">Phone:</span>
+                            <span class="contact-value">+260 000 000 000</span>
+                        </div>
+                        <div class="contact-row">
+                            <span class="contact-label">Address:</span>
+                            <span class="contact-value">Stand No. 6949, Great East Road, Lusaka, Zambia</span>
+                        </div>
+                    </div>
+
+                    <div class="cta-box">
+                        <p>Have questions about your data?</p>
+                        <a href="contact.html" class="btn-contact-link">Contact Support</a>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <p>&copy; 2026 ElecraChain - Blockchain Electric Cabling System. All rights reserved.</p>
+            <div class="footer-links">
+                <a href="about.html">About</a>
+                <a href="contact.html">Contact</a>
+                <a href="privacy.html">Privacy</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Nodes -->
+    <div class="floating-nodes">
+        <div class="node node-1"></div>
+        <div class="node node-2"></div>
+        <div class="node node-3"></div>
+    </div>
+
+    <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+        // ===== PARTICLE CANVAS =====
+const canvas = document.getElementById('particleCanvas');
+const ctx = canvas.getContext('2d');
+
+let particles = [];
+const PARTICLE_COUNT = 60;
+
+function resizeCanvas() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+}
+
+resizeCanvas();
+window.addEventListener('resize', resizeCanvas);
+
+class Particle {
+    constructor() {
+        this.reset();
+    }
+
+    reset() {
+        this.x = Math.random() * canvas.width;
+        this.y = Math.random() * canvas.height;
+        this.size = Math.random() * 2 + 0.5;
+        this.speedX = (Math.random() - 0.5) * 0.5;
+        this.speedY = (Math.random() - 0.5) * 0.5;
+        this.opacity = Math.random() * 0.5 + 0.1;
+        this.color = this.getRandomColor();
+    }
+
+    getRandomColor() {
+        const colors = [
+            '0, 212, 255',    // primary cyan
+            '139, 92, 246',   // secondary purple
+            '0, 255, 136',    // accent green
+        ];
+        return colors[Math.floor(Math.random() * colors.length)];
+    }
+
+    update() {
+        this.x += this.speedX;
+        this.y += this.speedY;
+
+        if (this.x < 0 || this.x > canvas.width) this.speedX *= -1;
+        if (this.y < 0 || this.y > canvas.height) this.speedY *= -1;
+    }
+
+    draw() {
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(${this.color}, ${this.opacity})`;
+        ctx.fill();
+    }
+}
+
+// Initialize particles
+for (let i = 0; i < PARTICLE_COUNT; i++) {
+    particles.push(new Particle());
+}
+
+// Draw connections between nearby particles
+function drawConnections() {
+    for (let i = 0; i < particles.length; i++) {
+        for (let j = i + 1; j < particles.length; j++) {
+            const dx = particles[i].x - particles[j].x;
+            const dy = particles[i].y - particles[j].y;
+            const distance = Math.sqrt(dx * dx + dy * dy);
+
+            if (distance < 150) {
+                const opacity = (1 - distance / 150) * 0.15;
+                ctx.beginPath();
+                ctx.moveTo(particles[i].x, particles[i].y);
+                ctx.lineTo(particles[j].x, particles[j].y);
+                ctx.strokeStyle = `rgba(0, 212, 255, ${opacity})`;
+                ctx.lineWidth = 0.5;
+                ctx.stroke();
+            }
+        }
+    }
+}
+
+function animateParticles() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    particles.forEach(particle => {
+        particle.update();
+        particle.draw();
+    });
+
+    drawConnections();
+    requestAnimationFrame(animateParticles);
+}
+
+animateParticles();
+
+// ===== NAVBAR SCROLL EFFECT =====
+const navbar = document.querySelector('.navbar');
+
+window.addEventListener('scroll', () => {
+    if (window.scrollY > 50) {
+        navbar.classList.add('scrolled');
+    } else {
+        navbar.classList.remove('scrolled');
+    }
+});
+
+// ===== TABLE OF CONTENTS ACTIVE STATE =====
+const tocLinks = document.querySelectorAll('.toc-link');
+const sections = document.querySelectorAll('.policy-section');
+
+function updateActiveSection() {
+    let currentSection = '';
+
+    sections.forEach(section => {
+        const sectionTop = section.offsetTop - 150;
+        const sectionHeight = section.offsetHeight;
+
+        if (window.scrollY >= sectionTop && window.scrollY < sectionTop + sectionHeight) {
+            currentSection = section.getAttribute('id');
+        }
+    });
+
+    tocLinks.forEach(link => {
+        link.classList.remove('active');
+        if (link.getAttribute('href') === `#${currentSection}`) {
+            link.classList.add('active');
+        }
+    });
+}
+
+window.addEventListener('scroll', updateActiveSection);
+
+// ===== SMOOTH SCROLL FOR TOC LINKS =====
+tocLinks.forEach(link => {
+    link.addEventListener('click', (e) => {
+        e.preventDefault();
+        const targetId = link.getAttribute('href').substring(1);
+        const targetSection = document.getElementById(targetId);
+
+        if (targetSection) {
+            const offsetTop = targetSection.offsetTop - 100;
+            window.scrollTo({
+                top: offsetTop,
+                behavior: 'smooth'
+            });
+        }
+    });
+});
+
+// ===== INTERSECTION OBSERVER FOR ANIMATIONS =====
+const observerOptions = {
+    threshold: 0.1,
+    rootMargin: '0px 0px -50px 0px'
+};
+
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.style.animationPlayState = 'running';
+        }
+    });
+}, observerOptions);
+
+sections.forEach(section => {
+    observer.observe(section);
+});
+
+// ===== HOVER EFFECT ON POLICY CARDS =====
+const policyCards = document.querySelectorAll('.policy-card, .right-card');
+
+policyCards.forEach(card => {
+    card.addEventListener('mouseenter', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+
+        card.style.setProperty('--mouse-x', `${x}px`);
+        card.style.setProperty('--mouse-y', `${y}px`);
+    });
+});
+
+// ===== BLOCKCHAIN VISUAL ANIMATION =====
+const chainBlocks = document.querySelectorAll('.chain-block');
+
+function animateChain() {
+    chainBlocks.forEach((block, index) => {
+        setTimeout(() => {
+            block.style.transform = 'scale(1.05)';
+            block.style.boxShadow = '0 0 25px rgba(0, 212, 255, 0.3)';
+
+            setTimeout(() => {
+                block.style.transform = 'scale(1)';
+                block.style.boxShadow = '';
+            }, 500);
+        }, index * 600);
+    });
+}
+
+// Run chain animation every 5 seconds
+setInterval(animateChain, 5000);
+animateChain();
+
+// ===== TYPING EFFECT FOR PAGE TITLE =====
+const pageTitle = document.querySelector('.page-title');
+if (pageTitle) {
+    const text = pageTitle.textContent;
+    pageTitle.textContent = '';
+    pageTitle.style.opacity = '1';
+
+    let charIndex = 0;
+    function typeTitle() {
+        if (charIndex < text.length) {
+            pageTitle.textContent += text.charAt(charIndex);
+            charIndex++;
+            setTimeout(typeTitle, 50);
+        }
+    }
+
+    // Start typing after a short delay
+    setTimeout(typeTitle, 500);
+}
+
+// ===== SCROLL PROGRESS INDICATOR =====
+const progressBar = document.createElement('div');
+progressBar.style.cssText = `
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #00d4ff, #8b5cf6, #00ff88);
+    z-index: 10000;
+    transition: width 0.1s linear;
+    box-shadow: 0 0 10px rgba(0, 212, 255, 0.5);
+`;
+document.body.appendChild(progressBar);
+
+window.addEventListener('scroll', () => {
+    const scrollTop = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const scrollPercent = (scrollTop / docHeight) * 100;
+    progressBar.style.width = `${scrollPercent}%`;
+});
+
+// ===== CONSOLE BRANDING =====
+console.log(
+    '%c ElectraChain %c Privacy Policy ',
+    'background: linear-gradient(135deg, #00d4ff, #8b5cf6); color: #0a0e1a; padding: 8px 12px; font-family: Orbitron; font-weight: bold; border-radius: 4px 0 0 4px;',
+    'background: #1a1f36; color: #00d4ff; padding: 8px 12px; border-radius: 0 4px 4px 0;'
+);
+    </script>
+</body>
+</html>

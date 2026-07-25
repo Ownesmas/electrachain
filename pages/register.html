@@ -1,0 +1,1376 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link data-mgx-overview="icon" rel="icon" href="https://public-frontend-1300249583.cos.ap-nanjing.myqcloud.com/commonfile/DefaultAppLogo.png" />
+    <title>Register - ElectraChain</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        /* ============================================
+        ELECTRACHAIN - Registration Page
+        With Role Dropdown
+        ============================================ */
+
+        :root {
+            --primary: #00f2fe;
+            --primary-dark: #0099cc;
+            --secondary: #4facfe;
+            --accent: #7c3aed;
+            --accent-light: #a78bfa;
+            --neon-green: #00ff88;
+            --neon-pink: #ff006e;
+            --neon-yellow: #ffd600;
+            --bg-dark: #0a0e1a;
+            --bg-darker: #060810;
+            --bg-card: rgba(15, 20, 40, 0.8);
+            --bg-card-hover: rgba(20, 30, 60, 0.9);
+            --bg-glass: rgba(255, 255, 255, 0.03);
+            --border-color: rgba(0, 242, 254, 0.15);
+            --border-hover: rgba(0, 242, 254, 0.4);
+            --text-primary: #ffffff;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+            --gradient-primary: linear-gradient(135deg, #00f2fe 0%, #4facfe 50%, #7c3aed 100%);
+            --gradient-accent: linear-gradient(135deg, #7c3aed 0%, #00f2fe 100%);
+            --shadow-glow: 0 0 20px rgba(0, 242, 254, 0.3), 0 0 40px rgba(0, 242, 254, 0.1);
+            --shadow-card: 0 8px 32px rgba(0, 0, 0, 0.4);
+            --shadow-elevated: 0 20px 60px rgba(0, 0, 0, 0.5);
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 16px;
+            --radius-xl: 24px;
+            --font-display: 'Orbitron', sans-serif;
+            --font-heading: 'Rajdhani', sans-serif;
+            --font-body: 'Inter', sans-serif;
+            --transition-fast: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-medium: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-slow: 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* === Reset & Base === */
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background: var(--bg-dark);
+            color: var(--text-primary);
+            overflow-x: hidden;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition-fast);
+        }
+
+        button {
+            cursor: pointer;
+            border: none;
+            outline: none;
+            font-family: inherit;
+        }
+
+        input,
+        select {
+            font-family: inherit;
+            outline: none;
+            border: none;
+        }
+
+        /* === Particle Canvas === */
+        #particleCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* === Electric Grid Overlay === */
+        .electric-grid {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+            background-image:
+                linear-gradient(rgba(0, 242, 254, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 242, 254, 0.03) 1px, transparent 1px);
+            background-size: 60px 60px;
+            animation: gridPulse 8s ease-in-out infinite;
+        }
+
+        @keyframes gridPulse {
+            0%,
+            100% {
+                opacity: 0.3;
+            }
+            50% {
+                opacity: 0.6;
+            }
+        }
+
+        /* === Navigation === */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 1rem 2rem;
+            transition: var(--transition-medium);
+        }
+
+        .navbar.scrolled {
+            padding: 0.75rem 2rem;
+            background: rgba(10, 14, 26, 0.9);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border-color);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .nav-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            z-index: 1001;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            animation: logoGlow 3s ease-in-out infinite;
+        }
+
+        @keyframes logoGlow {
+            0%,
+            100% {
+                filter: drop-shadow(0 0 4px rgba(0, 242, 254, 0.4));
+            }
+            50% {
+                filter: drop-shadow(0 0 12px rgba(0, 242, 254, 0.8));
+            }
+        }
+
+        .logo-svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        .logo-text {
+            font-family: var(--font-display);
+            font-size: 1.25rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .logo-highlight {
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .nav-link {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+            position: relative;
+            padding: 0.5rem 0;
+            transition: var(--transition-fast);
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gradient-primary);
+            transition: var(--transition-medium);
+            border-radius: 2px;
+        }
+
+        .nav-link:hover {
+            color: var(--text-primary);
+        }
+
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
+        }
+
+        .nav-link.active {
+            color: var(--primary);
+        }
+
+        .nav-btn-primary {
+            padding: 0.6rem 1.5rem;
+            background: var(--gradient-primary);
+            border-radius: var(--radius-sm);
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--bg-dark);
+            transition: var(--transition-medium);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav-btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: var(--transition-slow);
+        }
+
+        .nav-btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-glow);
+        }
+
+        .nav-btn-primary:hover::before {
+            left: 100%;
+        }
+
+        .nav-hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            z-index: 1001;
+            padding: 5px;
+        }
+
+        .nav-hamburger span {
+            width: 25px;
+            height: 2px;
+            background: var(--text-primary);
+            border-radius: 2px;
+            transition: var(--transition-medium);
+        }
+
+        .nav-hamburger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+        .nav-hamburger.active span:nth-child(2) {
+            opacity: 0;
+            transform: translateX(-10px);
+        }
+        .nav-hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(5px, -5px);
+        }
+
+        .mobile-menu {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(10, 14, 26, 0.98);
+            backdrop-filter: blur(20px);
+            z-index: 999;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 2rem;
+            opacity: 0;
+            pointer-events: none;
+            transition: var(--transition-medium);
+        }
+
+        .mobile-menu.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .mobile-link {
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            transition: var(--transition-fast);
+            position: relative;
+        }
+
+        .mobile-link:hover,
+        .mobile-link.active {
+            color: var(--primary);
+        }
+
+        .mobile-link.highlight {
+            padding: 0.75rem 2rem;
+            background: var(--gradient-primary);
+            border-radius: var(--radius-sm);
+            color: var(--bg-dark);
+        }
+
+        /* === Auth Pages === */
+        .auth-page {
+            min-height: 100vh;
+        }
+
+        .auth-section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 6rem 2rem 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .auth-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            max-width: 1100px;
+            width: 100%;
+            min-height: 650px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+            box-shadow: var(--shadow-elevated);
+            animation: authAppear 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        @keyframes authAppear {
+            from {
+                opacity: 0;
+                transform: translateY(30px) scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* Auth Visual Panel */
+        .auth-visual {
+            background: linear-gradient(135deg, rgba(0, 242, 254, 0.05) 0%, rgba(124, 58, 237, 0.05) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .auth-visual::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(circle at 20% 80%, rgba(0, 242, 254, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(124, 58, 237, 0.1) 0%, transparent 50%);
+        }
+
+        .auth-visual-content {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+        }
+
+        .visual-blockchain {
+            position: relative;
+            width: 250px;
+            height: 300px;
+            margin: 0 auto 2rem;
+        }
+
+        .vb-connections {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .vb-line {
+            stroke: var(--primary);
+            stroke-width: 1;
+            opacity: 0.3;
+            stroke-dasharray: 5 5;
+            animation: dashMove 3s linear infinite;
+        }
+
+        @keyframes dashMove {
+            to {
+                stroke-dashoffset: -20;
+            }
+        }
+
+        .vb-node {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: var(--primary);
+            border-radius: 50%;
+            box-shadow: 0 0 10px rgba(0, 242, 254, 0.5);
+        }
+
+        .node-pulse {
+            position: absolute;
+            inset: -5px;
+            border-radius: 50%;
+            border: 1px solid var(--primary);
+            animation: nodePulse 2s ease-out infinite;
+        }
+
+        @keyframes nodePulse {
+            0% {
+                transform: scale(1);
+                opacity: 0.8;
+            }
+            100% {
+                transform: scale(2.5);
+                opacity: 0;
+            }
+        }
+
+        .node-1 {
+            top: 10%;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        .node-2 {
+            top: 35%;
+            left: 10%;
+        }
+        .node-3 {
+            top: 35%;
+            right: 10%;
+        }
+        .node-4 {
+            bottom: 20%;
+            left: 25%;
+        }
+        .node-5 {
+            bottom: 20%;
+            right: 25%;
+        }
+
+        .visual-title {
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+        }
+
+        .visual-desc {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+
+        .visual-features {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            align-items: flex-start;
+            margin: 0 auto;
+            width: fit-content;
+        }
+
+        .vf-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        .vf-item svg {
+            color: var(--neon-green);
+            flex-shrink: 0;
+        }
+
+        /* Auth Form */
+        .auth-form-wrapper {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 3rem;
+        }
+
+        .auth-form-container {
+            width: 100%;
+            max-width: 420px;
+        }
+
+        .auth-header {
+            margin-bottom: 2rem;
+        }
+
+        .auth-title {
+            font-family: var(--font-heading);
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .auth-subtitle {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        .auth-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .form-row.two-col .form-group {
+            flex: 1;
+        }
+
+        .form-group {
+            flex: 1;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .input-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .input-icon {
+            position: absolute;
+            left: 1rem;
+            color: var(--text-muted);
+            transition: var(--transition-fast);
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 0.9rem 1rem 0.9rem 3rem;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            color: var(--text-primary);
+            font-size: 0.9rem;
+            transition: var(--transition-medium);
+            position: relative;
+            z-index: 1;
+        }
+
+        .form-input::placeholder {
+            color: var(--text-muted);
+        }
+
+        .form-input:focus {
+            border-color: var(--primary);
+            background: rgba(0, 242, 254, 0.03);
+            box-shadow: 0 0 0 3px rgba(0, 242, 254, 0.1);
+        }
+
+        .form-input:focus~.input-icon {
+            color: var(--primary);
+        }
+
+        .input-focus-effect {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: var(--gradient-primary);
+            transition: var(--transition-medium);
+            transform: translateX(-50%);
+            border-radius: 2px;
+            z-index: 3;
+        }
+
+        .form-input:focus~.input-focus-effect {
+            width: 100%;
+        }
+
+        /* Role Selector Styles */
+        .role-selector-wrapper {
+            margin-bottom: 0.5rem;
+        }
+
+        .role-select {
+            width: 100%;
+            padding: 0.9rem 1rem;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            color: var(--text-primary);
+            font-size: 0.95rem;
+            transition: var(--transition-medium);
+            appearance: none;
+            cursor: pointer;
+        }
+
+        .role-select:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(0, 242, 254, 0.1);
+        }
+
+        .role-select option {
+            background: var(--bg-dark);
+            color: var(--text-primary);
+            padding: 0.5rem;
+        }
+
+        .role-select option:checked {
+            background: rgba(0, 242, 254, 0.2);
+        }
+
+        .role-description {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            margin-top: 0.25rem;
+            padding: 0.5rem 0.75rem;
+            background: rgba(0, 242, 254, 0.03);
+            border-radius: var(--radius-xs);
+            border-left: 3px solid var(--primary);
+            min-height: 36px;
+            display: flex;
+            align-items: center;
+        }
+
+        .role-description i {
+            color: var(--primary);
+            margin-right: 0.5rem;
+        }
+
+        .role-description .role-icon {
+            margin-right: 0.5rem;
+        }
+
+        /* Checkbox */
+        .form-checkbox {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+        }
+
+        .checkbox-input {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--primary);
+            cursor: pointer;
+            margin-top: 2px;
+            flex-shrink: 0;
+        }
+
+        .checkbox-label {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            cursor: pointer;
+        }
+
+        .checkbox-label a {
+            color: var(--primary);
+            text-decoration: underline;
+        }
+
+        .checkbox-label a:hover {
+            color: var(--secondary);
+        }
+
+        /* Submit Button */
+        .btn-submit {
+            width: 100%;
+            padding: 1rem;
+            background: var(--gradient-primary);
+            border-radius: var(--radius-sm);
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--bg-dark);
+            position: relative;
+            overflow: hidden;
+            transition: var(--transition-medium);
+            margin-top: 0.5rem;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-glow), 0 10px 30px rgba(0, 242, 254, 0.2);
+        }
+
+        .btn-submit:active {
+            transform: translateY(0);
+        }
+
+        .btn-submit .btn-loader {
+            display: none;
+            width: 20px;
+            height: 20px;
+            border: 2px solid transparent;
+            border-top-color: var(--bg-dark);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        .btn-submit.loading .btn-text {
+            display: none;
+        }
+
+        .btn-submit.loading .btn-loader {
+            display: inline-block;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .btn-ripple {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s, opacity 0.6s;
+            opacity: 0;
+        }
+
+        .btn-submit:active .btn-ripple {
+            width: 300px;
+            height: 300px;
+            opacity: 1;
+        }
+
+        /* Auth Footer */
+        .auth-footer {
+            text-align: center;
+            margin-top: 1.5rem;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        .auth-link {
+            color: var(--primary);
+            font-weight: 600;
+            transition: var(--transition-fast);
+        }
+
+        .auth-link:hover {
+            color: var(--secondary);
+            text-decoration: underline;
+        }
+
+        /* Toast Notification */
+        .toast-container {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 10000;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .toast {
+            padding: 1rem 1.5rem;
+            border-radius: 12px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            font-size: 0.9rem;
+            backdrop-filter: blur(20px);
+            box-shadow: var(--shadow-elevated);
+            animation: slideInRight 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            min-width: 280px;
+            max-width: 450px;
+        }
+
+        .toast.success {
+            border-color: rgba(0, 255, 136, 0.3);
+            background: rgba(0, 255, 136, 0.05);
+        }
+        .toast.success i {
+            color: var(--neon-green);
+        }
+
+        .toast.error {
+            border-color: rgba(255, 0, 110, 0.3);
+            background: rgba(255, 0, 110, 0.05);
+        }
+        .toast.error i {
+            color: var(--neon-pink);
+        }
+
+        @keyframes slideInRight {
+            from {
+                transform: translateX(100px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideOutRight {
+            from {
+                transform: translateX(0);
+                opacity: 1;
+            }
+            to {
+                transform: translateX(100px);
+                opacity: 0;
+            }
+        }
+
+        .toast-exit {
+            animation: slideOutRight 0.3s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .auth-container {
+                grid-template-columns: 1fr;
+                max-width: 500px;
+            }
+            .auth-visual {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            .nav-hamburger {
+                display: flex;
+            }
+            .mobile-menu.active {
+                display: flex;
+            }
+            .form-row.two-col {
+                flex-direction: column;
+            }
+            .auth-form-wrapper {
+                padding: 2rem 1.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .auth-section {
+                padding: 6rem 1rem 2rem;
+            }
+            .auth-container {
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body class="auth-page">
+    <!-- Particle Canvas Background -->
+    <canvas id="particleCanvas"></canvas>
+
+    <!-- Electric Grid Overlay -->
+    <div class="electric-grid"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 40 40" class="logo-svg">
+                        <polygon points="20,2 26,14 38,16 29,25 31,38 20,32 9,38 11,25 2,16 14,14" fill="none" stroke="currentColor" stroke-width="1.5" />
+                        <path d="M18 10 L22 20 L18 20 L22 30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                    </svg>
+                </div>
+                <span class="logo-text">Electra<span class="logo-highlight">Chain</span></span>
+            </a>
+            <div class="nav-links">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="login.html" class="nav-link">Login</a>
+                <a href="register.html" class="nav-btn-primary active">Register</a>
+            </div>
+            <div class="nav-hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="index.html" class="mobile-link">Home</a>
+        <a href="login.html" class="mobile-link">Login</a>
+        <a href="register.html" class="mobile-link highlight active">Register</a>
+    </div>
+
+    <!-- Register Section -->
+    <section class="auth-section">
+        <div class="auth-container">
+            <div class="auth-visual register-visual">
+                <div class="auth-visual-content">
+                    <div class="visual-blockchain">
+                        <div class="vb-node node-1"><div class="node-pulse"></div></div>
+                        <div class="vb-node node-2"><div class="node-pulse"></div></div>
+                        <div class="vb-node node-3"><div class="node-pulse"></div></div>
+                        <div class="vb-node node-4"><div class="node-pulse"></div></div>
+                        <div class="vb-node node-5"><div class="node-pulse"></div></div>
+                        <svg class="vb-connections" viewBox="0 0 300 400">
+                            <line x1="150" y1="60" x2="60" y2="160" class="vb-line" />
+                            <line x1="150" y1="60" x2="240" y2="160" class="vb-line" />
+                            <line x1="60" y1="160" x2="100" y2="280" class="vb-line" />
+                            <line x1="240" y1="160" x2="200" y2="280" class="vb-line" />
+                            <line x1="100" y1="280" x2="200" y2="280" class="vb-line" />
+                        </svg>
+                    </div>
+                    <h3 class="visual-title">Join the Future</h3>
+                    <p class="visual-desc">Create your account and experience seamless, blockchain-secured electricity connections.</p>
+                    <div class="visual-features">
+                        <div class="vf-item">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22,4 12,14.01 9,11.01"/></svg>
+                            <span>256-bit Encryption</span>
+                        </div>
+                        <div class="vf-item">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22,4 12,14.01 9,11.01"/></svg>
+                            <span>Instant Verification</span>
+                        </div>
+                        <div class="vf-item">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22,4 12,14.01 9,11.01"/></svg>
+                            <span>24/7 Support</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="auth-form-wrapper">
+                <div class="auth-form-container">
+                    <div class="auth-header">
+                        <h2 class="auth-title">Create Account</h2>
+                        <p class="auth-subtitle">Start your electricity connection journey today</p>
+                    </div>
+
+                    <form class="auth-form" id="registerForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label" for="fullName">Full Name</label>
+                                <div class="input-wrapper">
+                                    <svg class="input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                        <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/>
+                                        <circle cx="12" cy="7" r="4"/>
+                                    </svg>
+                                    <input type="text" id="fullName" class="form-input" placeholder="Enter your full name" required>
+                                    <div class="input-focus-effect"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label" for="email">Email Address</label>
+                                <div class="input-wrapper">
+                                    <svg class="input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                                        <polyline points="22,6 12,13 2,6"/>
+                                    </svg>
+                                    <input type="email" id="email" class="form-input" placeholder="your@email.com" required>
+                                    <div class="input-focus-effect"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label" for="phone">Phone Number</label>
+                                <div class="input-wrapper">
+                                    <svg class="input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                        <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/>
+                                    </svg>
+                                    <input type="tel" id="phone" class="form-input" placeholder="+260 XXX XXX XXX" required>
+                                    <div class="input-focus-effect"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-row two-col">
+                            <div class="form-group">
+                                <label class="form-label" for="password">Password</label>
+                                <div class="input-wrapper">
+                                    <svg class="input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                                        <path d="M7 11V7a5 5 0 0110 0v4"/>
+                                    </svg>
+                                    <input type="password" id="password" class="form-input" placeholder="••••••••" required>
+                                    <div class="input-focus-effect"></div>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="confirmPassword">Confirm Password</label>
+                                <div class="input-wrapper">
+                                    <svg class="input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                                        <path d="M7 11V7a5 5 0 0110 0v4"/>
+                                        <circle cx="12" cy="16" r="1"/>
+                                    </svg>
+                                    <input type="password" id="confirmPassword" class="form-input" placeholder="••••••••" required>
+                                    <div class="input-focus-effect"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label" for="address">Physical Address</label>
+                                <div class="input-wrapper">
+                                    <svg class="input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/>
+                                        <circle cx="12" cy="10" r="3"/>
+                                    </svg>
+                                    <input type="text" id="address" class="form-input" placeholder="Your physical address" required>
+                                    <div class="input-focus-effect"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label" for="nrc">National ID (NRC) Number</label>
+                                <div class="input-wrapper">
+                                    <svg class="input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                        <rect x="2" y="5" width="20" height="14" rx="2"/>
+                                        <line x1="2" y1="10" x2="22" y2="10"/>
+                                    </svg>
+                                    <input type="text" id="nrc" class="form-input" placeholder="XXX/XX/XXXXXXX" required>
+                                    <div class="input-focus-effect"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Role Dropdown - Always Visible -->
+                        <div class="role-selector-wrapper">
+                            <label class="form-label" for="roleSelect">
+                                <i class="fas fa-user-tag"></i> Account Type
+                            </label>
+                            <select class="role-select" id="roleSelect" onchange="updateRoleDescription()">
+                                <option value="homeowner">🏠 Homeowner</option>
+                                <option value="staff">👔 Staff</option>
+                                <option value="admin">🛡️ Admin</option>
+                            </select>
+                            <div class="role-description" id="roleDescription">
+                                <i class="fas fa-info-circle"></i>
+                                <span id="roleDescText">Apply for electricity connections, track applications, and manage your documents.</span>
+                            </div>
+                        </div>
+
+                        <div class="form-checkbox">
+                            <input type="checkbox" id="terms" class="checkbox-input" required>
+                            <label for="terms" class="checkbox-label">
+                                I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>
+                            </label>
+                        </div>
+                        <button type="submit" class="btn-submit">
+                            <span class="btn-text">Create Account</span>
+                            <span class="btn-loader"></span>
+                            <div class="btn-ripple"></div>
+                        </button>
+                    </form>
+                    <div class="auth-footer">
+                        <p>Already have an account? <a href="login.html" class="auth-link">Sign In</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // ============================================
+        // ELECTRACHAIN - Registration Form Handler
+        // With Role Dropdown
+        // ============================================
+
+        // Auto-detect API URL (works locally AND on Railway)
+    const API_BASE_URL = window.location.hostname === 'localhost' 
+        ? 'http://localhost:5000/api' 
+        : 'https://electrachain.up.railway.app/api';
+        
+        // Role descriptions
+        const roleDescriptions = {
+            'homeowner': {
+                icon: '🏠',
+                text: 'Apply for electricity connections, track applications, and manage your documents. Perfect for regular users.'
+            },
+            'staff': {
+                icon: '👔',
+                text: 'Review and verify applications, manage documents, and assist homeowners. For ZESCO employees.'
+            },
+            'admin': {
+                icon: '🛡️',
+                text: 'Full system access: manage users, approve applications, configure settings, and oversee all operations.'
+            }
+        };
+
+        function updateRoleDescription() {
+            const select = document.getElementById('roleSelect');
+            const descText = document.getElementById('roleDescText');
+            const role = select.value;
+            const desc = roleDescriptions[role] || roleDescriptions['homeowner'];
+            descText.textContent = desc.text;
+        }
+
+        // ============================================
+        // TOAST NOTIFICATION
+        // ============================================
+
+        function showToast(message, type) {
+            type = type || 'info';
+            const container = document.querySelector('.toast-container');
+            if (!container) {
+                const newContainer = document.createElement('div');
+                newContainer.className = 'toast-container';
+                document.body.appendChild(newContainer);
+            }
+
+            const toast = document.createElement('div');
+            toast.className = 'toast ' + type;
+
+            let icon = 'fa-info-circle';
+            if (type === 'success') icon = 'fa-check-circle';
+            if (type === 'error') icon = 'fa-exclamation-circle';
+
+            toast.innerHTML = '<i class="fas ' + icon + '"></i> ' + message;
+            document.querySelector('.toast-container').appendChild(toast);
+
+            setTimeout(function() {
+                toast.classList.add('toast-exit');
+                setTimeout(function() { toast.remove(); }, 300);
+            }, 4000);
+        }
+
+        // ============================================
+        // API REQUEST
+        // ============================================
+
+        async function apiRequest(endpoint, method, data) {
+            method = method || 'POST';
+            const headers = {
+                'Content-Type': 'application/json',
+            };
+
+            const options = {
+                method: method,
+                headers: headers,
+                body: data ? JSON.stringify(data) : null,
+            };
+
+            try {
+                const response = await fetch(API_BASE_URL + endpoint, options);
+                const result = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(result.error || 'Request failed');
+                }
+
+                return result;
+            } catch (error) {
+                throw error;
+            }
+        }
+
+        // ============================================
+        // REGISTER FORM HANDLER
+        // ============================================
+
+        function handleRegisterSubmit(e) {
+            e.preventDefault();
+            const btn = e.target.querySelector('.btn-submit');
+            const fullName = document.getElementById('fullName').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            const address = document.getElementById('address').value.trim();
+            const nationalId = document.getElementById('nrc').value.trim();
+            const role = document.getElementById('roleSelect').value;
+            const termsChecked = document.getElementById('terms').checked;
+
+            // Validation
+            if (!fullName || !email || !phone || !password || !confirmPassword || !address || !nationalId) {
+                showToast('Please fill in all fields', 'error');
+                return;
+            }
+
+            if (password !== confirmPassword) {
+                showToast('Passwords do not match!', 'error');
+                return;
+            }
+
+            if (password.length < 8) {
+                showToast('Password must be at least 8 characters!', 'error');
+                return;
+            }
+
+            if (!termsChecked) {
+                showToast('Please agree to the Terms of Service and Privacy Policy', 'error');
+                return;
+            }
+
+            // Email validation
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                showToast('Please enter a valid email address', 'error');
+                return;
+            }
+
+            // Phone validation (Zambian format)
+            const phoneRegex = /^\+?260[0-9]{9}$/;
+            if (!phoneRegex.test(phone.replace(/\s/g, ''))) {
+                showToast('Please enter a valid Zambian phone number (e.g., +260 97X XXX XXX)', 'error');
+                return;
+            }
+
+            // NRC validation (Zambian format)
+            const nrcRegex = /^[0-9]{5,10}\/[0-9]{1,2}\/[0-9]{1,2}$/;
+            if (!nrcRegex.test(nationalId)) {
+                showToast('Please enter a valid NRC number (format: XXXXX/XX/XX)', 'error');
+                return;
+            }
+
+            btn.classList.add('loading');
+            btn.disabled = true;
+
+            // Prepare user data for backend
+            const userData = {
+                fullName: fullName,
+                email: email,
+                phone: phone.replace(/\s/g, ''),
+                password: password,
+                address: address,
+                nationalId: nationalId,
+                role: role // Send the selected role
+            };
+
+            console.log('📝 Registering user with role:', role);
+
+            // Send registration request to backend
+            apiRequest('/users/register', 'POST', userData)
+                .then(function(response) {
+                    btn.classList.remove('loading');
+                    btn.disabled = false;
+
+                    if (response.success) {
+                        let roleName = role.charAt(0).toUpperCase() + role.slice(1);
+                        let message = '🎉 ' + roleName + ' account created successfully! Redirecting to login...';
+                        showToast(message, 'success');
+                        localStorage.setItem('registeredEmail', email);
+                        setTimeout(function() {
+                            window.location.href = 'login.html';
+                        }, 2500);
+                    } else {
+                        showToast(response.error || 'Registration failed. Please try again.', 'error');
+                    }
+                })
+                .catch(function(error) {
+                    btn.classList.remove('loading');
+                    btn.disabled = false;
+
+                    let errorMessage = 'Registration failed. Please try again.';
+                    if (error.message.includes('Email already registered')) {
+                        errorMessage = 'This email is already registered. Please use a different email or login.';
+                    } else if (error.message.includes('Phone number already registered')) {
+                        errorMessage = 'This phone number is already registered. Please use a different number.';
+                    } else if (error.message.includes('National ID already registered')) {
+                        errorMessage = 'This National ID is already registered. Please verify your NRC number.';
+                    } else if (error.message.includes('network')) {
+                        errorMessage = 'Network error. Please check your internet connection and try again.';
+                    }
+                    showToast(errorMessage, 'error');
+                    console.error('Registration error:', error);
+                });
+        }
+
+        // ============================================
+        // INITIALIZATION
+        // ============================================
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const registerForm = document.getElementById('registerForm');
+            if (registerForm) {
+                registerForm.addEventListener('submit', handleRegisterSubmit);
+            }
+
+            // Check for registered email from previous page
+            const registeredEmail = localStorage.getItem('registeredEmail');
+            if (registeredEmail) {
+                const emailField = document.getElementById('email');
+                if (emailField) {
+                    emailField.value = registeredEmail;
+                }
+            }
+
+            // Initialize role description
+            updateRoleDescription();
+
+            console.log('🔐 ElectraChain - Registration Page Ready');
+            console.log('📝 Role dropdown available for all users');
+            console.log('🏠 Homeowner | 👔 Staff | 🛡️ Admin');
+        });
+    </script>
+
+</body>
+
+</html>

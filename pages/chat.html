@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ElectraChain - Chat</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+    <style>
+        :root {
+            --primary: #4facfe;
+            --primary-dark: #3d8fd9;
+            --bg-dark: #0a0e27;
+            --bg-card: rgba(15, 20, 50, 0.8);
+            --border-glass: rgba(255,255,255,0.08);
+            --text-primary: #ffffff;
+            --text-secondary: #a0aec0;
+            --text-muted: #64748b;
+            --success: #00e676;
+            --danger: #ff6b6b;
+            --radius: 16px;
+            --radius-sm: 10px;
+            --radius-xs: 6px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background: var(--bg-dark);
+            color: var(--text-primary);
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* Navbar */
+        .navbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 30px;
+            background: rgba(10, 14, 39, 0.9);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border-glass);
+        }
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: var(--text-primary);
+        }
+        .nav-brand i { color: var(--primary); }
+        .nav-links { display: flex; gap: 16px; align-items: center; }
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            padding: 8px 16px;
+            border-radius: 8px;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+        }
+        .nav-links a:hover { color: var(--primary); background: rgba(79,172,254,0.1); }
+        .nav-links a.active { color: var(--primary); background: rgba(79,172,254,0.15); }
+
+        .btn-logout {
+            padding: 8px 16px;
+            border: 1px solid rgba(255,71,87,0.4);
+            background: rgba(255,71,87,0.1);
+            color: #ff4757;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: all 0.3s;
+        }
+        .btn-logout:hover { background: rgba(255,71,87,0.2); }
+
+        /* Chat Layout */
+        .chat-container {
+            display: flex;
+            height: calc(100vh - 70px);
+            padding: 20px;
+            gap: 20px;
+        }
+
+        /* Sidebar */
+        .chat-sidebar {
+            width: 320px;
+            background: var(--bg-card);
+            border-radius: var(--radius);
+            border: 1px solid var(--border-glass);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+        .chat-sidebar-header {
+            padding: 18px 20px;
+            border-bottom: 1px solid var(--border-glass);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .chat-sidebar-header h2 { font-size: 1.1rem; }
+        .chat-sidebar-header .badge {
+            background: var(--danger);
+            color: white;
+            padding: 2px 10px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+        }
+        .chat-search {
+            padding: 12px 20px;
+            border-bottom: 1px solid var(--border-glass);
+        }
+        .chat-search input {
+            width: 100%;
+            padding: 10px 14px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid var(--border-glass);
+            border-radius: var(--radius-xs);
+            color: var(--text-primary);
+            outline: none;
+            font-size: 0.9rem;
+        }
+        .chat-search input:focus { border-color: var(--primary); }
+
+        .conversation-list {
+            flex: 1;
+            overflow-y: auto;
+            padding: 8px;
+        }
+        .conversation-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 14px;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            transition: all 0.2s;
+            border: 1px solid transparent;
+        }
+        .conversation-item:hover { background: rgba(255,255,255,0.03); border-color: var(--border-glass); }
+        .conversation-item.active { background: rgba(79,172,254,0.1); border-color: var(--primary); }
+        .conversation-item .avatar {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1rem;
+            flex-shrink: 0;
+        }
+        .conversation-item .avatar.staff { background: linear-gradient(135deg, #6c63ff, #4a42cc); }
+        .conversation-item .avatar.admin { background: linear-gradient(135deg, #ff6b6b, #cc4444); }
+        .conversation-item .avatar.homeowner { background: linear-gradient(135deg, #4ecdc4, #2ea89e); }
+        .conversation-item .info { flex: 1; min-width: 0; }
+        .conversation-item .info .name {
+            font-weight: 600;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .conversation-item .info .name .role-tag {
+            font-size: 0.6rem;
+            padding: 1px 8px;
+            border-radius: 12px;
+            background: rgba(79,172,254,0.15);
+            color: var(--primary);
+        }
+        .conversation-item .info .last-msg {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .conversation-item .meta {
+            text-align: right;
+            flex-shrink: 0;
+        }
+        .conversation-item .meta .time {
+            font-size: 0.65rem;
+            color: var(--text-muted);
+        }
+        .conversation-item .meta .unread {
+            background: var(--primary);
+            color: white;
+            font-size: 0.6rem;
+            padding: 2px 8px;
+            border-radius: 12px;
+            margin-top: 4px;
+            display: inline-block;
+        }
+
+        /* Chat Area */
+        .chat-area {
+            flex: 1;
+            background: var(--bg-card);
+            border-radius: var(--radius);
+            border: 1px solid var(--border-glass);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        .chat-area-header {
+            padding: 16px 24px;
+            border-bottom: 1px solid var(--border-glass);
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+        .chat-area-header .avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.8rem;
+            flex-shrink: 0;
+        }
+        .chat-area-header .info h3 { font-size: 1rem; }
+        .chat-area-header .info p { font-size: 0.75rem; color: var(--text-secondary); }
+        .chat-area-header .status {
+            margin-left: auto;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+        .chat-area-header .status.online { color: var(--success); }
+
+        .messages-container {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .message {
+            max-width: 70%;
+            padding: 10px 16px;
+            border-radius: var(--radius-sm);
+            animation: slideUp 0.2s ease-out;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+        .message.sent {
+            align-self: flex-end;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: var(--bg-dark);
+            border-bottom-right-radius: 4px;
+        }
+        .message.received {
+            align-self: flex-start;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid var(--border-glass);
+            border-bottom-left-radius: 4px;
+        }
+        .message .time {
+            font-size: 0.6rem;
+            opacity: 0.6;
+            margin-top: 4px;
+            display: block;
+        }
+        .message .sender-name {
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 2px;
+            display: block;
+        }
+
+        .typing-indicator {
+            padding: 4px 16px;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            font-style: italic;
+            display: none;
+        }
+
+        .chat-input-area {
+            padding: 16px 24px;
+            border-top: 1px solid var(--border-glass);
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+        .chat-input-area input {
+            flex: 1;
+            padding: 12px 18px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid var(--border-glass);
+            border-radius: var(--radius-sm);
+            color: var(--text-primary);
+            outline: none;
+            font-size: 0.9rem;
+        }
+        .chat-input-area input:focus { border-color: var(--primary); }
+        .chat-input-area button {
+            padding: 12px 24px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            border: none;
+            border-radius: var(--radius-sm);
+            color: var(--bg-dark);
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .chat-input-area button:hover { transform: scale(1.02); box-shadow: 0 0 20px rgba(79,172,254,0.3); }
+        .chat-input-area button:disabled { opacity: 0.5; cursor: not-allowed; }
+
+        .empty-state {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            color: var(--text-muted);
+            gap: 12px;
+        }
+        .empty-state i { font-size: 3rem; opacity: 0.3; }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.2); }
+
+        @media (max-width: 768px) {
+            .chat-sidebar { width: 100%; max-height: 200px; }
+            .chat-container { flex-direction: column; }
+            .message { max-width: 85%; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-brand">
+            <i class="fas fa-bolt"></i>
+            <span>Electra<span style="color:var(--text-secondary);font-weight:400;">Chain</span></span>
+        </div>
+        <div class="nav-links">
+            <a href="staff-dashboard.html" id="navDashboard">Dashboard</a>
+            <a href="chat.html" class="active"><i class="fas fa-comment-dots"></i> Chat</a>
+            <a href="profile.html">Profile</a>
+            <button class="btn-logout" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</button>
+        </div>
+    </nav>
+
+    <!-- Chat Container -->
+    <div class="chat-container">
+        <!-- Sidebar -->
+        <div class="chat-sidebar">
+            <div class="chat-sidebar-header">
+                <h2><i class="fas fa-comment-dots" style="color:var(--primary);"></i> Messages</h2>
+                <span class="badge" id="totalUnread">0</span>
+            </div>
+            <div class="chat-search">
+                <input type="text" id="searchUsers" placeholder="Search users..." oninput="searchUsers(this.value)">
+            </div>
+            <div class="conversation-list" id="conversationList">
+                <div style="text-align:center;padding:40px;color:var(--text-muted);">
+                    <i class="fas fa-spinner fa-spin"></i> Loading...
+                </div>
+            </div>
+        </div>
+
+        <!-- Chat Area -->
+        <div class="chat-area">
+            <div class="chat-area-header" id="chatHeader">
+                <div class="avatar" id="chatAvatar">👤</div>
+                <div class="info">
+                    <h3 id="chatName">Select a conversation</h3>
+                    <p id="chatRole">Start messaging</p>
+                </div>
+                <span class="status" id="chatStatus"></span>
+            </div>
+
+            <div class="messages-container" id="messagesContainer">
+                <div class="empty-state">
+                    <i class="fas fa-comment-dots"></i>
+                    <p>Select a conversation to start chatting</p>
+                </div>
+            </div>
+
+            <div class="typing-indicator" id="typingIndicator">Someone is typing...</div>
+
+            <div class="chat-input-area">
+                <input type="text" id="messageInput" placeholder="Type a message..." onkeypress="if(event.key==='Enter') sendMessage()">
+                <button id="sendBtn" onclick="sendMessage()"><i class="fas fa-paper-plane"></i> Send</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+          // Auto-detect API URL (works locally AND on Railway)
+    const API_BASE_URL = window.location.hostname === 'localhost' 
+        ? 'http://localhost:5000/api' 
+        : 'https://electrachain.up.railway.app/api';
+        let socket = null;
+        let currentConversation = null;
+        let currentUser = null;
+        let allUsers = [];
+
+        // ============================================
+        // AUTH
+        // ============================================
+        function checkAuth() {
+            const token = localStorage.getItem('authToken');
+            if (!token) {
+                window.location.href = 'login.html';
+                return null;
+            }
+            return token;
+        }
+
+        function logout() {
+            localStorage.removeItem('authToken');
+            localStorage.removeItem('userData');
+            window.location.href = 'login.html';
+        }
+
+        // ============================================
+        // API REQUEST
+        // ============================================
+        async function apiRequest(endpoint, method = 'GET', data = null) {
+            const token = checkAuth();
+            if (!token) return null;
+
+            const headers = {
+                'Content-Type': 'application/json',
+                'Authorization': `Bearer ${token}`
+            };
+
+            const options = { method, headers, body: data ? JSON.stringify(data) : null };
+
+            try {
+                const response = await fetch(`${API_BASE_URL}${endpoint}`, options);
+                const result = await response.json();
+
+                if (response.status === 401) {
+                    localStorage.removeItem('authToken');
+                    localStorage.removeItem('userData');
+                    window.location.href = 'login.html';
+                    throw new Error('Session expired');
+                }
+
+                if (!response.ok) {
+                    throw new Error(result.error || 'Request failed');
+                }
+
+                return result;
+            } catch (error) {
+                console.error('API error:', error);
+                throw error;
+            }
+        }
+
+        // ============================================
+        // LOAD USER DATA
+        // ============================================
+        async function loadUserData() {
+            try {
+                const response = await apiRequest('/users/profile');
+                if (response && response.success) {
+                    currentUser = response.user;
+                    // Set dashboard link based on role
+                    const dashLink = document.getElementById('navDashboard');
+                    if (currentUser.role === 'admin') dashLink.href = 'admin-dashboard.html';
+                    else if (currentUser.role === 'staff') dashLink.href = 'staff-dashboard.html';
+                    else dashLink.href = 'dashboard.html';
+                }
+            } catch (error) {
+                console.error('Load user error:', error);
+            }
+        }
+
+        // ============================================
+        // LOAD CONVERSATIONS
+        // ============================================
+        async function loadConversations() {
+            try {
+                const response = await apiRequest('/chat/conversations');
+                if (response && response.success) {
+                    renderConversations(response.conversations);
+                }
+            } catch (error) {
+                console.error('Load conversations error:', error);
+                document.getElementById('conversationList').innerHTML = `
+                    <div style="text-align:center;padding:40px;color:var(--text-muted);">
+                        <i class="fas fa-exclamation-circle"></i> Failed to load conversations
+                    </div>
+                `;
+            }
+        }
+
+        // ============================================
+        // RENDER CONVERSATIONS
+        // ============================================
+        function renderConversations(conversations) {
+            const container = document.getElementById('conversationList');
+            
+            if (!conversations || conversations.length === 0) {
+                container.innerHTML = `
+                    <div style="text-align:center;padding:40px;color:var(--text-muted);">
+                        <i class="fas fa-inbox"></i>
+                        <p style="margin-top:8px;">No conversations yet</p>
+                        <p style="font-size:0.8rem;">Search for users to start chatting</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = conversations.map(conv => {
+                const isUnread = !conv.last_message_read && conv.other_user_id !== currentUser?.id;
+                const avatarLetter = conv.other_user_name ? conv.other_user_name.charAt(0).toUpperCase() : '?';
+                const roleClass = conv.other_user_role || 'homeowner';
+                
+                return `
+                    <div class="conversation-item ${currentConversation?.other_user_id === conv.other_user_id ? 'active' : ''}" 
+                         onclick="openConversation(${conv.other_user_id}, '${conv.other_user_role}', '${conv.other_user_name}', '${conv.other_user_avatar || ''}')">
+                        <div class="avatar ${roleClass}">${avatarLetter}</div>
+                        <div class="info">
+                            <div class="name">
+                                ${conv.other_user_name || 'Unknown User'}
+                                <span class="role-tag">${conv.other_user_role || 'User'}</span>
+                            </div>
+                            <div class="last-msg">${conv.last_message || 'No messages'}</div>
+                        </div>
+                        <div class="meta">
+                            <div class="time">${conv.last_message_at ? new Date(conv.last_message_at).toLocaleDateString() : ''}</div>
+                            ${isUnread ? '<div class="unread">New</div>' : ''}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            // Update unread count
+            updateUnreadCount();
+        }
+
+        // ============================================
+        // UPDATE UNREAD COUNT
+        // ============================================
+        async function updateUnreadCount() {
+            try {
+                const response = await apiRequest('/chat/unread-count');
+                if (response && response.success) {
+                    document.getElementById('totalUnread').textContent = response.count || 0;
+                    document.getElementById('totalUnread').style.display = response.count > 0 ? 'inline' : 'none';
+                }
+            } catch (error) {
+                console.error('Update unread count error:', error);
+            }
+        }
+
+        // ============================================
+        // OPEN CONVERSATION
+        // ============================================
+        async function openConversation(userId, userRole, userName, userAvatar) {
+            currentConversation = {
+                other_user_id: userId,
+                other_user_role: userRole,
+                other_user_name: userName,
+                other_user_avatar: userAvatar
+            };
+
+            // Update header
+            const avatarLetter = userName ? userName.charAt(0).toUpperCase() : '?';
+            document.getElementById('chatAvatar').textContent = avatarLetter;
+            document.getElementById('chatAvatar').className = `avatar ${userRole}`;
+            document.getElementById('chatName').textContent = userName || 'Unknown User';
+            document.getElementById('chatRole').textContent = userRole || 'User';
+            document.getElementById('chatStatus').textContent = 'Online';
+            document.getElementById('chatStatus').className = 'status online';
+
+            // Enable input
+            document.getElementById('messageInput').disabled = false;
+            document.getElementById('sendBtn').disabled = false;
+
+            // Load messages
+            await loadMessages(userId, userRole);
+
+            // Mark messages as read
+            await apiRequest(`/chat/messages/${userId}?limit=1`, 'GET');
+            
+            // Update active state in sidebar
+            document.querySelectorAll('.conversation-item').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.conversation-item').forEach(el => {
+                if (el.textContent.includes(userName || '')) {
+                    el.classList.add('active');
+                }
+            });
+
+            // Reload conversations to update unread status
+            loadConversations();
+        }
+
+        // ============================================
+        // LOAD MESSAGES
+        // ============================================
+        async function loadMessages(otherUserId, otherUserRole) {
+            const container = document.getElementById('messagesContainer');
+            container.innerHTML = '<div style="text-align:center;padding:20px;color:var(--text-muted);"><i class="fas fa-spinner fa-spin"></i> Loading...</div>';
+
+            try {
+                const response = await apiRequest(`/chat/messages/${otherUserId}?limit=50`);
+                if (response && response.success) {
+                    renderMessages(response.messages);
+                    
+                    // Mark as read via socket
+                    if (socket && socket.connected) {
+                        socket.emit('mark_read', {
+                            otherUserId: otherUserId,
+                            otherUserRole: otherUserRole
+                        });
+                    }
+                }
+            } catch (error) {
+                console.error('Load messages error:', error);
+                container.innerHTML = `<div style="text-align:center;padding:20px;color:var(--text-muted);"><i class="fas fa-exclamation-circle"></i> Failed to load messages</div>`;
+            }
+        }
+
+        // ============================================
+        // RENDER MESSAGES
+        // ============================================
+        function renderMessages(messages) {
+            const container = document.getElementById('messagesContainer');
+            
+            if (!messages || messages.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-comment-dots"></i>
+                        <p>No messages yet. Start the conversation!</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = messages.map(msg => {
+                const isSent = msg.sender_id === currentUser?.id;
+                const time = msg.created_at ? new Date(msg.created_at).toLocaleTimeString() : '';
+                
+                return `
+                    <div class="message ${isSent ? 'sent' : 'received'}">
+                        ${!isSent ? `<span class="sender-name">${msg.sender_name || 'User'}</span>` : ''}
+                        ${msg.message}
+                        <span class="time">${time}</span>
+                    </div>
+                `;
+            }).join('');
+
+            // Scroll to bottom
+            container.scrollTop = container.scrollHeight;
+        }
+
+        // ============================================
+        // SEND MESSAGE
+        // ============================================
+        function sendMessage() {
+            const input = document.getElementById('messageInput');
+            const message = input.value.trim();
+            
+            if (!message || !currentConversation) return;
+            if (!socket || !socket.connected) {
+                alert('Not connected to chat server. Please refresh the page.');
+                return;
+            }
+
+            // Send via socket
+            socket.emit('send_message', {
+                receiverId: currentConversation.other_user_id,
+                receiverRole: currentConversation.other_user_role,
+                message: message
+            });
+
+            // Clear input
+            input.value = '';
+            
+            // Add message locally (optimistic update)
+            const container = document.getElementById('messagesContainer');
+            // Remove empty state if present
+            const emptyState = container.querySelector('.empty-state');
+            if (emptyState) emptyState.remove();
+            
+            const msgDiv = document.createElement('div');
+            msgDiv.className = 'message sent';
+            msgDiv.innerHTML = `${message}<span class="time">Just now</span>`;
+            container.appendChild(msgDiv);
+            container.scrollTop = container.scrollHeight;
+        }
+
+        // ============================================
+        // SEARCH USERS
+        // ============================================
+        let searchTimeout = null;
+
+        async function searchUsers(query) {
+            clearTimeout(searchTimeout);
+            if (!query || query.length < 2) {
+                loadConversations();
+                return;
+            }
+
+            searchTimeout = setTimeout(async () => {
+                try {
+                    const response = await apiRequest(`/chat/users?search=${encodeURIComponent(query)}`);
+                    if (response && response.success) {
+                        const container = document.getElementById('conversationList');
+                        if (response.users && response.users.length > 0) {
+                            container.innerHTML = response.users.map(user => `
+                                <div class="conversation-item" onclick="openConversation(${user.id}, '${user.role}', '${user.full_name}', '${user.avatar_url || ''}')">
+                                    <div class="avatar ${user.role}">${user.full_name ? user.full_name.charAt(0).toUpperCase() : '?'}</div>
+                                    <div class="info">
+                                        <div class="name">
+                                            ${user.full_name || 'Unknown'}
+                                            <span class="role-tag">${user.role || 'User'}</span>
+                                        </div>
+                                        <div class="last-msg">${user.email || ''}</div>
+                                    </div>
+                                </div>
+                            `).join('');
+                        } else {
+                            container.innerHTML = `
+                                <div style="text-align:center;padding:40px;color:var(--text-muted);">
+                                    <i class="fas fa-user-slash"></i>
+                                    <p style="margin-top:8px;">No users found</p>
+                                </div>
+                            `;
+                        }
+                    }
+                } catch (error) {
+                    console.error('Search users error:', error);
+                }
+            }, 300);
+        }
+
+        // ============================================
+        // SOCKET.IO INIT
+        // ============================================
+        function initSocket() {
+            const token = localStorage.getItem('authToken');
+            if (!token) return;
+
+            socket = io('http://localhost:5000', {
+                auth: { token: token }
+            });
+
+            socket.on('connect', () => {
+                console.log('✅ Connected to chat server');
+            });
+
+            socket.on('connect_error', (error) => {
+                console.error('❌ Socket connection error:', error);
+            });
+
+            // ============================================
+            // NEW MESSAGE RECEIVED
+            // ============================================
+            socket.on('new_message', (data) => {
+                console.log('📥 New message received:', data);
+                
+                // Check if this is for the current conversation
+                if (currentConversation && 
+                    data.sender_id === currentConversation.other_user_id) {
+                    // Add message to chat
+                    const container = document.getElementById('messagesContainer');
+                    const emptyState = container.querySelector('.empty-state');
+                    if (emptyState) emptyState.remove();
+                    
+                    const msgDiv = document.createElement('div');
+                    msgDiv.className = 'message received';
+                    msgDiv.innerHTML = `
+                        <span class="sender-name">${data.sender_name || 'User'}</span>
+                        ${data.message}
+                        <span class="time">Just now</span>
+                    `;
+                    container.appendChild(msgDiv);
+                    container.scrollTop = container.scrollHeight;
+                    
+                    // Mark as read
+                    if (socket && socket.connected) {
+                        socket.emit('mark_read', {
+                            otherUserId: data.sender_id,
+                            otherUserRole: data.sender_role
+                        });
+                    }
+                }
+                
+                // Reload conversations to update sidebar
+                loadConversations();
+            });
+
+            // ============================================
+            // TYPING INDICATOR
+            // ============================================
+            socket.on('user_typing', (data) => {
+                const indicator = document.getElementById('typingIndicator');
+                if (data.isTyping && data.userId === currentConversation?.other_user_id) {
+                    indicator.textContent = `${data.userName || 'Someone'} is typing...`;
+                    indicator.style.display = 'block';
+                } else {
+                    indicator.style.display = 'none';
+                }
+            });
+
+            // ============================================
+            // MESSAGE SENT CONFIRMATION
+            // ============================================
+            socket.on('message_sent', (data) => {
+                console.log('✅ Message sent:', data);
+                // The message is already added optimistically
+            });
+
+            socket.on('message_error', (data) => {
+                console.error('❌ Message error:', data);
+                alert('Failed to send message: ' + data.error);
+            });
+
+            // ============================================
+            // MESSAGES READ
+            // ============================================
+            socket.on('messages_read', (data) => {
+                console.log('📖 Messages read by:', data.reader_id);
+                // Reload conversations to update unread badges
+                loadConversations();
+            });
+        }
+
+        // ============================================
+        // TYPING INDICATOR
+        // ============================================
+        let typingTimeout = null;
+
+        document.getElementById('messageInput').addEventListener('input', function() {
+            if (!socket || !socket.connected || !currentConversation) return;
+            
+            const isTyping = this.value.length > 0;
+            socket.emit('typing', {
+                receiverId: currentConversation.other_user_id,
+                isTyping: isTyping
+            });
+            
+            clearTimeout(typingTimeout);
+            typingTimeout = setTimeout(() => {
+                if (socket && socket.connected) {
+                    socket.emit('typing', {
+                        receiverId: currentConversation.other_user_id,
+                        isTyping: false
+                    });
+                }
+            }, 1000);
+        });
+
+        // ============================================
+        // INIT
+        // ============================================
+        document.addEventListener('DOMContentLoaded', async function() {
+            if (!checkAuth()) return;
+            
+            await loadUserData();
+            initSocket();
+            await loadConversations();
+            
+            // Disable input until a conversation is selected
+            document.getElementById('messageInput').disabled = true;
+            document.getElementById('sendBtn').disabled = true;
+        });
+    </script>
+</body>
+</html>

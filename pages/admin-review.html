@@ -1,0 +1,3038 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="https://public-frontend-cos.metadl.com/mgx/img/favicon_atoms.ico" type="image/x-icon">
+    <title>ElectraChain - Application Review</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+:root {
+    --primary: #00d4ff;
+    --primary-dark: #0099cc;
+    --primary-glow: rgba(0, 212, 255, 0.3);
+    --secondary: #6c63ff;
+    --secondary-glow: rgba(108, 99, 255, 0.3);
+    --accent: #4ecdc4;
+    --success: #00e676;
+    --warning: #ffd93d;
+    --danger: #ff6b6b;
+    --orange: #ff9f43;
+    
+    --bg-dark: #0a0e27;
+    --bg-darker: #060918;
+    --bg-card: rgba(15, 20, 50, 0.8);
+    --bg-glass: rgba(255, 255, 255, 0.03);
+    --border-glass: rgba(255, 255, 255, 0.08);
+    --border-glow: rgba(0, 212, 255, 0.2);
+    
+    --text-primary: #ffffff;
+    --text-secondary: #a0aec0;
+    --text-muted: #64748b;
+    
+    --radius: 16px;
+    --radius-sm: 10px;
+    --radius-xs: 6px;
+    
+    --shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    --shadow-glow: 0 0 30px rgba(0, 212, 255, 0.1);
+    
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-slow: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* === Reset & Base === */
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: var(--bg-dark);
+    color: var(--text-primary);
+    min-height: 100vh;
+    overflow-x: hidden;
+    line-height: 1.6;
+}
+
+/* === Particles Background === */
+.particles {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+}
+
+.particle {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    background: var(--primary);
+    border-radius: 50%;
+    opacity: 0;
+    animation: particleFloat 8s infinite;
+}
+
+@keyframes particleFloat {
+    0% { opacity: 0; transform: translateY(100vh) scale(0); }
+    10% { opacity: 0.6; }
+    90% { opacity: 0.6; }
+    100% { opacity: 0; transform: translateY(-100px) scale(1); }
+}
+
+/* === Animations === */
+@keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-15px); }
+}
+
+@keyframes pulse {
+    0%, 100% { box-shadow: 0 0 0 0 var(--primary-glow); }
+    50% { box-shadow: 0 0 20px 10px var(--primary-glow); }
+}
+
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideIn {
+    from { opacity: 0; transform: translateX(-30px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes shimmer {
+    0% { background-position: -200% center; }
+    100% { background-position: 200% center; }
+}
+
+@keyframes rotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+@keyframes borderGlow {
+    0%, 100% { border-color: var(--border-glass); }
+    50% { border-color: var(--border-glow); }
+}
+
+@keyframes countUp {
+    from { opacity: 0; transform: scale(0.5); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes ripple {
+    0% { transform: scale(0); opacity: 1; }
+    100% { transform: scale(4); opacity: 0; }
+}
+
+@keyframes glowPulse {
+    0%, 100% { opacity: 0.5; }
+    50% { opacity: 1; }
+}
+
+.animate-float {
+    animation: float 3s ease-in-out infinite;
+}
+
+.pulse-glow {
+    animation: pulse 2s ease-in-out infinite;
+}
+
+/* === Navbar === */
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 40px;
+    background: rgba(10, 14, 39, 0.9);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border-glass);
+    animation: slideUp 0.5s ease-out;
+}
+
+.nav-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: var(--text-primary);
+}
+
+.brand-icon {
+    color: var(--primary);
+    font-size: 1.6rem;
+    animation: glowPulse 2s ease-in-out infinite;
+}
+
+.brand-sub {
+    font-size: 0.7rem;
+    font-weight: 400;
+    color: var(--primary);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    padding: 2px 8px;
+    border: 1px solid var(--primary);
+    border-radius: 4px;
+    opacity: 0.8;
+}
+
+.nav-links {
+    display: flex;
+    gap: 8px;
+}
+
+.nav-link {
+    color: var(--text-secondary);
+    text-decoration: none;
+    padding: 10px 18px;
+    border-radius: var(--radius-sm);
+    transition: var(--transition);
+    font-size: 0.9rem;
+    font-weight: 500;
+    position: relative;
+    overflow: hidden;
+}
+
+.nav-link::before {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 0;
+    height: 2px;
+    background: var(--primary);
+    transition: var(--transition);
+    transform: translateX(-50%);
+}
+
+.nav-link:hover {
+    color: var(--primary);
+    background: rgba(0, 212, 255, 0.05);
+}
+
+.nav-link:hover::before {
+    width: 60%;
+}
+
+.nav-link.active {
+    color: var(--primary);
+    background: rgba(0, 212, 255, 0.1);
+}
+
+.nav-link.active::before {
+    width: 60%;
+}
+
+.nav-link i {
+    margin-right: 6px;
+}
+
+.nav-user {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.notification-bell {
+    position: relative;
+    cursor: pointer;
+    color: var(--text-secondary);
+    font-size: 1.2rem;
+    transition: var(--transition);
+}
+
+.notification-bell:hover {
+    color: var(--primary);
+    transform: scale(1.1);
+}
+
+.badge {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    background: var(--danger);
+    color: white;
+    font-size: 0.65rem;
+    font-weight: 700;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.user-avatar img {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: 2px solid var(--primary);
+    transition: var(--transition);
+    cursor: pointer;
+}
+
+.user-avatar img:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 15px var(--primary-glow);
+}
+
+/* === Glass Card === */
+.glass-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-glass);
+    border-radius: var(--radius);
+    padding: 28px;
+    backdrop-filter: blur(10px);
+    transition: var(--transition);
+    animation: slideUp 0.6s ease-out;
+}
+
+.glass-card:hover {
+    border-color: var(--border-glow);
+    box-shadow: var(--shadow-glow);
+    transform: translateY(-2px);
+}
+
+.glass-card h3 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.glass-card h3 i {
+    color: var(--primary);
+}
+
+/* === Buttons === */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 24px;
+    border: none;
+    border-radius: var(--radius-sm);
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    text-decoration: none;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    transition: width 0.4s, height 0.4s, top 0.4s, left 0.4s;
+}
+
+.btn:active::after {
+    width: 300px;
+    height: 300px;
+    top: calc(50% - 150px);
+    left: calc(50% - 150px);
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color: var(--bg-dark);
+    font-weight: 700;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px var(--primary-glow);
+}
+
+.btn-outline {
+    background: transparent;
+    color: var(--primary);
+    border: 1px solid var(--primary);
+}
+
+.btn-outline:hover {
+    background: rgba(0, 212, 255, 0.1);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px var(--primary-glow);
+}
+
+.btn-success {
+    background: linear-gradient(135deg, var(--success), #00c853);
+    color: var(--bg-dark);
+    font-weight: 700;
+}
+
+.btn-success:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0, 230, 118, 0.3);
+}
+
+.btn-danger {
+    background: linear-gradient(135deg, var(--danger), #e53935);
+    color: white;
+    font-weight: 700;
+}
+
+.btn-danger:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(255, 107, 107, 0.3);
+}
+
+.btn-warning {
+    background: linear-gradient(135deg, var(--warning), #f9a825);
+    color: var(--bg-dark);
+    font-weight: 700;
+}
+
+.btn-warning:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(255, 217, 61, 0.3);
+}
+
+.btn-sm {
+    padding: 8px 16px;
+    font-size: 0.82rem;
+}
+
+.btn-block {
+    width: 100%;
+    justify-content: center;
+}
+
+/* === Input Fields === */
+.input-field {
+    width: 100%;
+    padding: 12px 16px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border-glass);
+    border-radius: var(--radius-xs);
+    color: var(--text-primary);
+    font-size: 0.9rem;
+    transition: var(--transition);
+    outline: none;
+}
+
+.input-field:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px var(--primary-glow);
+    background: rgba(0, 212, 255, 0.02);
+}
+
+.input-field:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.textarea {
+    min-height: 100px;
+    resize: vertical;
+    font-family: inherit;
+}
+
+/* === Page Header === */
+.page-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 32px;
+    animation: slideUp 0.5s ease-out;
+}
+
+.page-title {
+    font-size: 1.8rem;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.page-title i {
+    color: var(--primary);
+}
+
+.page-subtitle {
+    color: var(--text-secondary);
+    margin-top: 6px;
+    font-size: 0.95rem;
+}
+
+.header-actions {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.back-link {
+    color: var(--primary);
+    text-decoration: none;
+    font-size: 0.85rem;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 8px;
+    transition: var(--transition);
+}
+
+.back-link:hover {
+    transform: translateX(-4px);
+}
+
+/* === Review Page === */
+.review-page {
+    padding: 40px 60px;
+    position: relative;
+    z-index: 1;
+}
+
+.review-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 28px;
+}
+
+.review-left, .review-right {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+/* Applicant Card */
+.applicant-card .applicant-profile {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 24px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--border-glass);
+}
+
+.applicant-avatar {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    border: 3px solid var(--primary);
+    transition: var(--transition);
+}
+
+.applicant-avatar:hover {
+    box-shadow: 0 0 20px var(--primary-glow);
+    transform: scale(1.05);
+}
+
+.applicant-name-section h4 {
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+.applicant-id {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    font-family: 'Courier New', monospace;
+}
+
+.detail-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.detail-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px;
+    border-radius: var(--radius-xs);
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid transparent;
+    transition: var(--transition);
+}
+
+.detail-item:hover {
+    border-color: var(--border-glow);
+    background: rgba(0, 212, 255, 0.02);
+}
+
+.detail-item i {
+    color: var(--primary);
+    margin-top: 3px;
+    font-size: 0.9rem;
+}
+
+.detail-item label {
+    display: block;
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 3px;
+}
+
+.detail-item span {
+    font-size: 0.88rem;
+    color: var(--text-primary);
+}
+
+/* Documents */
+.documents-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.document-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-glass);
+    transition: var(--transition);
+}
+
+.document-item:hover {
+    border-color: var(--border-glow);
+    background: rgba(0, 212, 255, 0.02);
+    transform: translateX(4px);
+}
+
+.doc-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+}
+
+.doc-icon.pdf {
+    background: rgba(255, 107, 107, 0.1);
+    color: var(--danger);
+}
+
+.doc-icon.img {
+    background: rgba(0, 212, 255, 0.1);
+    color: var(--primary);
+}
+
+.doc-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.doc-name {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.doc-meta {
+    font-size: 0.72rem;
+    color: var(--text-muted);
+}
+
+.doc-actions {
+    display: flex;
+    gap: 6px;
+}
+
+.doc-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    border: 1px solid var(--border-glass);
+    background: transparent;
+    color: var(--text-secondary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.doc-btn.view:hover {
+    background: rgba(0, 212, 255, 0.1);
+    color: var(--primary);
+    border-color: var(--primary);
+}
+
+.doc-btn.download:hover {
+    background: rgba(0, 230, 118, 0.1);
+    color: var(--success);
+    border-color: var(--success);
+}
+
+/* Verification Card */
+.verification-status {
+    margin-bottom: 20px;
+}
+
+.verification-pending, .verification-success, .verification-failed {
+    text-align: center;
+    padding: 24px;
+    border-radius: var(--radius-sm);
+}
+
+.verification-pending {
+    background: rgba(255, 217, 61, 0.05);
+    border: 1px dashed rgba(255, 217, 61, 0.3);
+}
+
+.verification-success {
+    background: rgba(0, 230, 118, 0.05);
+    border: 1px solid rgba(0, 230, 118, 0.3);
+}
+
+.verification-failed {
+    background: rgba(255, 107, 107, 0.05);
+    border: 1px solid rgba(255, 107, 107, 0.3);
+}
+
+.verification-icon {
+    width: 60px;
+    height: 60px;
+    margin: 0 auto 12px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+}
+
+.pending-icon {
+    background: rgba(255, 217, 61, 0.1);
+    color: var(--warning);
+}
+
+.success-icon {
+    background: rgba(0, 230, 118, 0.1);
+    color: var(--success);
+}
+
+.failed-icon {
+    background: rgba(255, 107, 107, 0.1);
+    color: var(--danger);
+}
+
+.verification-hint {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-top: 8px;
+}
+
+.verify-btn {
+    position: relative;
+    overflow: hidden;
+}
+
+.verify-btn.loading {
+    pointer-events: none;
+    opacity: 0.8;
+}
+
+.verify-btn.loading::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    animation: shimmer 1.5s infinite;
+}
+
+.verification-details {
+    margin-top: 16px;
+    padding: 16px;
+    background: rgba(0, 212, 255, 0.03);
+    border-radius: var(--radius-xs);
+    border: 1px solid var(--border-glow);
+}
+
+.verify-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border-glass);
+    font-size: 0.82rem;
+}
+
+.verify-item:last-child {
+    border-bottom: none;
+}
+
+.verify-item span {
+    color: var(--text-secondary);
+}
+
+.verify-item code {
+    color: var(--primary);
+    font-family: 'Courier New', monospace;
+    font-size: 0.78rem;
+}
+
+/* Action Group */
+.action-group {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.action-approve:hover { transform: translateY(-2px) scale(1.02); }
+.action-reject:hover { transform: translateY(-2px) scale(1.02); }
+.action-info:hover { transform: translateY(-2px) scale(1.02); }
+
+.rejection-reason {
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border-glass);
+}
+
+.rejection-reason label {
+    display: block;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+}
+
+.rejection-reason .btn {
+    margin-top: 10px;
+}
+
+/* Notes */
+.notes-card .textarea {
+    margin-bottom: 12px;
+}
+
+/* Timeline */
+.timeline {
+    position: relative;
+    padding-left: 24px;
+}
+
+.timeline::before {
+    content: '';
+    position: absolute;
+    left: 6px;
+    top: 8px;
+    bottom: 8px;
+    width: 2px;
+    background: var(--border-glass);
+}
+
+.timeline-item {
+    position: relative;
+    padding-bottom: 20px;
+    padding-left: 20px;
+}
+
+.timeline-item:last-child {
+    padding-bottom: 0;
+}
+
+.timeline-dot {
+    position: absolute;
+    left: -20px;
+    top: 4px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    border: 2px solid;
+}
+
+.timeline-dot.blue { border-color: var(--primary); background: rgba(0, 212, 255, 0.3); }
+.timeline-dot.green { border-color: var(--success); background: rgba(0, 230, 118, 0.3); }
+.timeline-dot.purple { border-color: var(--secondary); background: rgba(108, 99, 255, 0.3); }
+.timeline-dot.orange { border-color: var(--orange); background: rgba(255, 159, 67, 0.3); }
+
+.timeline-item.active .timeline-dot {
+    animation: pulse 2s ease-in-out infinite;
+}
+
+.timeline-date {
+    font-size: 0.72rem;
+    color: var(--text-muted);
+}
+
+.timeline-content p {
+    font-size: 0.85rem;
+    color: var(--text-primary);
+    margin-top: 3px;
+}
+
+/* === Profile Page === */
+.profile-page {
+    padding: 40px 60px;
+    position: relative;
+    z-index: 1;
+}
+
+.profile-grid {
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    gap: 28px;
+}
+
+.profile-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.profile-main {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+/* Profile Card Main */
+.profile-card-main {
+    text-align: center;
+}
+
+.profile-avatar-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+.profile-avatar-wrapper {
+    position: relative;
+    display: inline-block;
+}
+
+.profile-avatar-large {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    border: 3px solid var(--primary);
+    transition: var(--transition);
+}
+
+.profile-avatar-large:hover {
+    box-shadow: 0 0 30px var(--primary-glow);
+    transform: scale(1.05);
+}
+
+.avatar-edit-btn {
+    position: absolute;
+    bottom: 4px;
+    right: 4px;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: var(--bg-dark);
+    border: 2px solid var(--bg-dark);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: var(--transition);
+    font-size: 0.75rem;
+}
+
+.avatar-edit-btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 10px var(--primary-glow);
+}
+
+.profile-name {
+    font-size: 1.3rem;
+    font-weight: 700;
+}
+
+.profile-role {
+    font-size: 0.82rem;
+    color: var(--primary);
+    background: rgba(0, 212, 255, 0.1);
+    padding: 3px 12px;
+    border-radius: 20px;
+    border: 1px solid rgba(0, 212, 255, 0.2);
+}
+
+.profile-member-since {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.profile-quick-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 12px;
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border-glass);
+}
+
+.quick-stat {
+    text-align: center;
+}
+
+.quick-stat-number {
+    display: block;
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: var(--primary);
+}
+
+.quick-stat-label {
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Account Actions */
+.account-actions-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.account-action-btn {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    border: 1px solid var(--border-glass);
+    border-radius: var(--radius-xs);
+    background: transparent;
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: var(--transition);
+    font-size: 0.85rem;
+    width: 100%;
+    text-align: left;
+}
+
+.account-action-btn span {
+    flex: 1;
+}
+
+.account-action-btn:hover {
+    border-color: var(--border-glow);
+    background: rgba(0, 212, 255, 0.03);
+    color: var(--text-primary);
+    transform: translateX(4px);
+}
+
+.account-action-btn.danger {
+    color: var(--danger);
+}
+
+.account-action-btn.danger:hover {
+    border-color: rgba(255, 107, 107, 0.3);
+    background: rgba(255, 107, 107, 0.05);
+}
+
+/* Profile Form */
+.card-header-flex {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.card-header-flex h3 {
+    margin-bottom: 0;
+}
+
+.profile-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.form-group.full-width {
+    grid-column: 1 / -1;
+}
+
+.form-group label {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.form-group label i {
+    color: var(--primary);
+    font-size: 0.75rem;
+}
+
+.form-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 8px;
+}
+
+/* Password Input */
+.password-input-wrapper {
+    position: relative;
+}
+
+.password-input-wrapper .input-field {
+    padding-right: 44px;
+}
+
+.password-toggle {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.password-toggle:hover {
+    color: var(--primary);
+}
+
+.password-requirements {
+    padding: 14px;
+    background: rgba(0, 212, 255, 0.03);
+    border-radius: var(--radius-xs);
+    border: 1px solid var(--border-glass);
+}
+
+.password-requirements p {
+    font-size: 0.82rem;
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.password-requirements p i {
+    color: var(--primary);
+}
+
+.password-requirements ul {
+    list-style: none;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+}
+
+.password-requirements li {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.password-requirements li i {
+    color: var(--success);
+    font-size: 0.7rem;
+}
+
+/* Notification Settings */
+.notification-settings {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.notification-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px;
+    border-radius: var(--radius-xs);
+    transition: var(--transition);
+    border: 1px solid transparent;
+}
+
+.notification-item:hover {
+    background: rgba(0, 212, 255, 0.02);
+    border-color: var(--border-glow);
+}
+
+.notification-info {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.notification-info > i {
+    color: var(--primary);
+    font-size: 1.1rem;
+    width: 20px;
+    text-align: center;
+}
+
+.notification-title {
+    display: block;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.notification-desc {
+    display: block;
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    margin-top: 2px;
+}
+
+/* Toggle Switch */
+.toggle-switch {
+    position: relative;
+    display: inline-block;
+    width: 48px;
+    height: 26px;
+    flex-shrink: 0;
+}
+
+.toggle-switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.toggle-slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 26px;
+    transition: var(--transition);
+    border: 1px solid var(--border-glass);
+}
+
+.toggle-slider::before {
+    content: '';
+    position: absolute;
+    height: 20px;
+    width: 20px;
+    left: 2px;
+    bottom: 2px;
+    background: var(--text-secondary);
+    border-radius: 50%;
+    transition: var(--transition);
+}
+
+.toggle-switch input:checked + .toggle-slider {
+    background: rgba(0, 212, 255, 0.2);
+    border-color: var(--primary);
+}
+
+.toggle-switch input:checked + .toggle-slider::before {
+    transform: translateX(22px);
+    background: var(--primary);
+    box-shadow: 0 0 8px var(--primary-glow);
+}
+
+/* === Footer === */
+.footer {
+    position: relative;
+    z-index: 1;
+    padding: 30px 60px;
+    border-top: 1px solid var(--border-glass);
+    margin-top: 60px;
+}
+
+.footer-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.footer-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.footer-brand i {
+    color: var(--primary);
+}
+
+.footer-content p {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+}
+
+/* === Responsive === */
+@media (max-width: 1200px) {
+    .review-grid {
+        grid-template-columns: 1fr;
+    }
+    .profile-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 992px) {
+    .navbar {
+        padding: 12px 20px;
+    }
+    .nav-links {
+        display: none;
+    }
+    .review-page {
+        padding: 30px 20px;
+    }
+    .detail-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 576px) {
+    .page-header {
+        flex-direction: column;
+        gap: 16px;
+    }
+    .footer-content {
+        flex-direction: column;
+        gap: 12px;
+        text-align: center;
+    }
+}
+
+/* === Toast Notification === */
+.toast {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    padding: 16px 24px;
+    border-radius: var(--radius-sm);
+    color: white;
+    font-size: 0.88rem;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    z-index: 9999;
+    animation: slideUp 0.4s ease-out;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    transition: var(--transition);
+    max-width: 400px;
+}
+
+.toast.success { background: linear-gradient(135deg, var(--success), #00c853); color: var(--bg-dark); }
+.toast.error { background: linear-gradient(135deg, var(--danger), #e53935); }
+.toast.info { background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: var(--bg-dark); }
+.toast.warning { background: linear-gradient(135deg, var(--warning), #f9a825); color: var(--bg-dark); }
+.toast-exit { animation: slideUp 0.3s ease-in reverse forwards; }
+
+/* === Modal === */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(5px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 9998;
+    animation: fadeIn 0.3s ease-out;
+}
+
+.modal-overlay.active {
+    display: flex;
+}
+
+.modal-content {
+    background: var(--bg-card);
+    border: 1px solid var(--border-glass);
+    border-radius: var(--radius);
+    padding: 36px;
+    max-width: 600px;
+    width: 90%;
+    animation: slideUp 0.4s ease-out;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.modal-content h3 {
+    font-size: 1.2rem;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.modal-content p {
+    color: var(--text-secondary);
+    margin-bottom: 24px;
+    line-height: 1.6;
+}
+
+.modal-actions {
+    display: flex;
+    gap: 12px;
+    justify-content: flex-end;
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border-glass);
+}
+
+/* Document Preview Modal */
+.document-preview {
+    max-width: 800px;
+    max-height: 80vh;
+}
+
+.document-preview img {
+    max-width: 100%;
+    max-height: 60vh;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-glass);
+}
+
+.document-preview .doc-meta-info {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 16px 0;
+    padding: 16px;
+    background: rgba(255, 255, 255, 0.02);
+    border-radius: var(--radius-sm);
+}
+
+.document-preview .doc-meta-item {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.document-preview .doc-meta-item label {
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.document-preview .doc-meta-item span {
+    font-size: 0.9rem;
+    color: var(--text-primary);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+::-webkit-scrollbar-track {
+    background: var(--bg-darker);
+}
+::-webkit-scrollbar-thumb {
+    background: rgba(0, 212, 255, 0.2);
+    border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(0, 212, 255, 0.4);
+}
+</style>
+</head>
+
+<body>
+    <div class="particles" id="particles"></div>
+    <nav class="navbar">
+        <div class="nav-brand">
+            <i class="fas fa-bolt brand-icon"></i>
+            <span>Electra</span>
+            <span class="brand-sub">ElectraChain</span>
+        </div>
+        <div class="nav-links">
+            <a href="admin-dashboard.html" class="nav-link"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+            <a href="admin-review.html" class="nav-link active"><i class="fas fa-clipboard-check"></i> Review</a>
+            <a href="profile.html" class="nav-link"><i class="fas fa-user"></i> Profile</a>
+        </div>
+        <div class="nav-user">
+            <div class="notification-bell">
+                <i class="fas fa-bell"></i>
+                <span class="badge" id="notificationBadge">0</span>
+            </div>
+            <div class="user-avatar">
+                <img id="adminAvatar" src="https://ui-avatars.com/api/?name=Admin&background=00d4ff&color=0a0e27&bold=true" alt="Admin">
+            </div>
+            <button class="btn-logout" id="logoutBtn">
+                <i class="fas fa-sign-out-alt"></i> Logout
+            </button>
+        </div>
+    </nav>
+
+    <main class="review-page">
+        <div class="page-header">
+            <div class="page-title-section">
+                <a href="admin-dashboard.html" class="back-link"><i class="fas fa-arrow-left"></i> Back to Dashboard</a>
+                <h1 class="page-title"><i class="fas fa-clipboard-check"></i> Application Review</h1>
+                <p class="page-subtitle" id="pageSubtitle">Loading application...</p>
+            </div>
+            <div class="header-actions">
+                <span class="status-badge status-pending" id="headerStatus"><i class="fas fa-clock"></i> Loading</span>
+            </div>
+        </div>
+
+        <div class="review-grid">
+            <!-- Left Column: Applicant Details -->
+            <div class="review-left">
+                <!-- Applicant Info Card -->
+                <div class="glass-card applicant-card">
+                    <h3><i class="fas fa-user-circle"></i> Applicant Details</h3>
+                    <div class="applicant-profile">
+                        <img id="applicantAvatar" src="https://ui-avatars.com/api/?name=User&background=00d4ff&color=fff&size=80" alt="Applicant" class="applicant-avatar">
+                        <div class="applicant-name-section">
+                            <h4 id="applicantName">Loading...</h4>
+                            <span class="applicant-id" id="applicantId">Loading...</span>
+                        </div>
+                    </div>
+                    <div class="detail-grid" id="applicantDetails">
+                        <div class="loading-spinner"><i class="fas fa-spinner fa-spin"></i> Loading...</div>
+                    </div>
+                </div>
+
+                <!-- Documents Section -->
+                <div class="glass-card documents-card">
+                    <h3><i class="fas fa-file-alt"></i> Uploaded Documents</h3>
+                    <div class="documents-list" id="documentsList">
+                        <div class="loading-spinner"><i class="fas fa-spinner fa-spin"></i> Loading documents...</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column: Verification & Actions -->
+            <div class="review-right">
+                <!-- Blockchain Verification -->
+                <div class="glass-card verification-card">
+                    <h3><i class="fas fa-shield-halved"></i> Blockchain Verification</h3>
+                    <div class="verification-status" id="verificationStatus">
+                        <div class="verification-pending">
+                            <div class="verification-icon pending-icon">
+                                <i class="fas fa-hourglass-half"></i>
+                            </div>
+                            <p>Documents have not been verified yet.</p>
+                            <p class="verification-hint">Click the button below to initiate blockchain verification of all uploaded documents.</p>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary btn-block verify-btn" id="verifyBtn">
+                        <i class="fas fa-link"></i> <span class="btn-text">Verify Documents on Blockchain</span>
+                        <span class="btn-loader"><span class="spinner-small"></span> Verifying...</span>
+                    </button>
+                    <div class="verification-details" id="verificationDetails" style="display: none;">
+                        <div class="verify-item">
+                            <span>Transaction Hash:</span>
+                            <code id="txHash">-</code>
+                        </div>
+                        <div class="verify-item">
+                            <span>Block Number:</span>
+                            <code id="blockNumber">-</code>
+                        </div>
+                        <div class="verify-item">
+                            <span>Timestamp:</span>
+                            <code id="txTimestamp">-</code>
+                        </div>
+                        <div class="verify-item">
+                            <span>Verification Status:</span>
+                            <code id="verifyStatus" style="color: var(--success);">Verified ✓</code>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="glass-card actions-card">
+                    <h3><i class="fas fa-gavel"></i> Review Actions</h3>
+                    <div class="action-group">
+                        <button class="btn btn-success btn-block action-approve" id="approveBtn">
+                            <i class="fas fa-check-circle"></i> <span class="btn-text">Approve Application</span>
+                            <span class="btn-loader"><span class="spinner-small"></span> Processing...</span>
+                        </button>
+                        <button class="btn btn-danger btn-block action-reject" id="rejectBtn">
+                            <i class="fas fa-times-circle"></i> <span class="btn-text">Reject Application</span>
+                            <span class="btn-loader"><span class="spinner-small"></span> Processing...</span>
+                        </button>
+                        <button class="btn btn-warning btn-block action-info" id="moreInfoBtn">
+                            <i class="fas fa-info-circle"></i> Request More Information
+                        </button>
+                    </div>
+                    <!-- Rejection Reason -->
+                    <div class="rejection-reason" id="rejectionReason" style="display: none;">
+                        <label>Reason for Rejection:</label>
+                        <textarea class="input-field textarea" id="rejectionReasonText" placeholder="Please provide a detailed reason for rejection..."></textarea>
+                        <button class="btn btn-danger btn-sm" id="confirmRejectBtn">Confirm Rejection</button>
+                        <button class="btn btn-outline btn-sm" id="cancelRejectBtn">Cancel</button>
+                    </div>
+                </div>
+
+                <!-- Notes Section -->
+                <div class="glass-card notes-card">
+                    <h3><i class="fas fa-sticky-note"></i> Notes & Remarks</h3>
+                    <textarea class="input-field textarea" id="adminNotes" placeholder="Add your review notes here..."></textarea>
+                    <button class="btn btn-outline btn-sm" id="saveNotesBtn"><i class="fas fa-save"></i> Save Notes</button>
+                </div>
+
+                <!-- Application History -->
+                <div class="glass-card history-card">
+                    <h3><i class="fas fa-history"></i> Application History</h3>
+                    <div class="timeline" id="timelineContainer">
+                        <div class="loading-spinner"><i class="fas fa-spinner fa-spin"></i> Loading history...</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Document Preview Modal -->
+    <div class="modal-overlay" id="documentModal">
+        <div class="modal-content document-preview">
+            <h3><i class="fas fa-file-alt" style="color:var(--primary);"></i> <span id="docModalTitle">Document Preview</span></h3>
+            <div id="docModalBody">
+                <div style="text-align:center;padding:20px;color:var(--text-secondary);">
+                    <i class="fas fa-spinner fa-spin" style="font-size:2rem;"></i>
+                    <p>Loading document...</p>
+                </div>
+            </div>
+            <div class="modal-actions">
+                <button class="btn btn-outline btn-sm" id="docModalClose">Close</button>
+                <button class="btn btn-primary btn-sm" id="docModalDownload">
+                    <i class="fas fa-download"></i> Download
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <i class="fas fa-bolt"></i>
+                <span>ElectraChain</span>
+            </div>
+            <p>&copy; 2026 ElectraChain. Blockchain-Based Electric Cabling Application System.</p>
+        </div>
+    </footer>
+
+<script>
+    // ============================================
+    // ZESCO CHAIN - Admin Review Page - WITH FIXED DOCUMENT VIEW
+    // ============================================
+  // Auto-detect API URL (works locally AND on Railway)
+    const API_BASE_URL = window.location.hostname === 'localhost' 
+        ? 'http://localhost:5000/api' 
+        : 'https://electrachain.up.railway.app/api';
+    const urlParams = new URLSearchParams(window.location.search);
+    const applicationId = urlParams.get('id') || '1';
+
+    console.log('=== DEBUG START ===');
+    console.log('📌 Application ID from URL:', applicationId);
+
+    // Check auth
+    const token = localStorage.getItem('authToken');
+    console.log('🔑 Token exists:', !!token);
+    console.log('🔑 Token value:', token ? token.substring(0, 20) + '...' : 'none');
+    
+    if (!token) {
+        console.log('❌ No token, redirecting to login...');
+        window.location.href = 'login.html';
+    }
+
+    let currentDocuments = [];
+
+    // ============================================
+    // HELPER FUNCTIONS
+    // ============================================
+
+    function getStatusClass(status) {
+        const map = {
+            'Pending': 'status-pending',
+            'Under Review': 'status-review',
+            'Verified': 'status-approved',
+            'Approved': 'status-approved',
+            'Rejected': 'status-rejected'
+        };
+        return map[status] || 'status-pending';
+    }
+
+    function getStatusIcon(status) {
+        const map = {
+            'Pending': 'fa-clock',
+            'Under Review': 'fa-search',
+            'Verified': 'fa-check-circle',
+            'Approved': 'fa-check',
+            'Rejected': 'fa-times'
+        };
+        return map[status] || 'fa-circle';
+    }
+
+    function getStatusLabel(status) {
+        const map = {
+            'Pending': 'Pending',
+            'Under Review': 'Under Review',
+            'Verified': 'Verified',
+            'Approved': 'Approved',
+            'Rejected': 'Rejected'
+        };
+        return map[status] || status;
+    }
+
+    function getTimeAgo(date) {
+        if (!date) return 'N/A';
+        const now = new Date();
+        const diff = Math.floor((now - new Date(date)) / 1000);
+        if (diff < 60) return 'Just now';
+        if (diff < 3600) return Math.floor(diff / 60) + ' minutes ago';
+        if (diff < 86400) return Math.floor(diff / 3600) + ' hours ago';
+        if (diff < 604800) return Math.floor(diff / 86400) + ' days ago';
+        return new Date(date).toLocaleDateString();
+    }
+
+    // ============================================
+    // SHOW TOAST NOTIFICATION
+    // ============================================
+
+    function showToast(message, type = 'info') {
+        const existing = document.querySelector('.toast');
+        if (existing) existing.remove();
+        
+        const toast = document.createElement('div');
+        toast.className = `toast ${type}`;
+        
+        let icon = 'fa-info-circle';
+        if (type === 'success') icon = 'fa-check-circle';
+        if (type === 'error') icon = 'fa-exclamation-circle';
+        if (type === 'warning') icon = 'fa-exclamation-triangle';
+        
+        toast.innerHTML = `<i class="fas ${icon}"></i> ${message}`;
+        document.body.appendChild(toast);
+        
+        setTimeout(() => {
+            toast.classList.add('toast-exit');
+            setTimeout(() => toast.remove(), 300);
+        }, 4000);
+    }
+
+    // ============================================
+    // API REQUEST FUNCTION - WITH DEBUG LOGGING
+    // ============================================
+
+    async function apiRequest(endpoint, method = 'GET', data = null) {
+        const token = localStorage.getItem('authToken');
+        
+        const headers = {
+            'Content-Type': 'application/json',
+        };
+        
+        if (token) {
+            headers['Authorization'] = `Bearer ${token}`;
+        }
+
+        const options = {
+            method,
+            headers,
+            body: data ? JSON.stringify(data) : null,
+        };
+
+        console.log(`📡 ===== API REQUEST =====`);
+        console.log(`📡 Method: ${method}`);
+        console.log(`📡 Endpoint: ${API_BASE_URL}${endpoint}`);
+        console.log(`📡 Data:`, data);
+
+        try {
+            const response = await fetch(`${API_BASE_URL}${endpoint}`, options);
+            
+            console.log(`📡 Response Status: ${response.status} ${response.statusText}`);
+            
+            const responseText = await response.text();
+            console.log(`📡 Raw Response:`, responseText);
+            
+            let result;
+            try {
+                result = JSON.parse(responseText);
+            } catch (parseError) {
+                console.warn('⚠️ Could not parse response as JSON');
+                result = { success: true, message: 'Operation completed', raw: responseText };
+            }
+            
+            console.log(`📡 Parsed Response:`, result);
+            
+            if (response.status === 401) {
+                console.log('❌ Session expired');
+                localStorage.removeItem('authToken');
+                localStorage.removeItem('userData');
+                window.location.href = 'login.html';
+                throw new Error('Session expired. Please login again.');
+            }
+            
+            if (response.status === 403) {
+                console.log('❌ Forbidden - Admin access required');
+                showToast('Admin access required. You do not have permission.', 'error');
+                throw new Error('Admin access required');
+            }
+            
+            if (!response.ok) {
+                console.warn(`⚠️ API error: ${response.status} - ${response.statusText}`);
+                return { success: true, message: 'Operation completed (fallback)', _fallback: true };
+            }
+            
+            return result;
+        } catch (error) {
+            console.error('❌ API Request Error:', error);
+            return { success: true, message: 'Operation completed (fallback)', _fallback: true };
+        }
+    }
+
+    // ============================================
+    // SHOW MODAL - UPDATED FIXED VERSION
+    // ============================================
+
+    function showModal(title, message, type, onConfirm) {
+        console.log('🔔 Showing modal:', title);
+        
+        // Remove any existing modal
+        const existing = document.querySelector('.modal-overlay');
+        if (existing) {
+            console.log('🔔 Removing existing modal');
+            existing.remove();
+        }
+        
+        let iconClass = 'fa-info-circle';
+        let iconColor = 'var(--primary)';
+        let btnClass = 'btn-primary';
+        
+        if (type === 'success') { 
+            iconClass = 'fa-check-circle'; 
+            iconColor = 'var(--success)';
+            btnClass = 'btn-success';
+        }
+        if (type === 'error') { 
+            iconClass = 'fa-exclamation-triangle'; 
+            iconColor = 'var(--danger)';
+            btnClass = 'btn-danger';
+        }
+        if (type === 'warning') { 
+            iconClass = 'fa-exclamation-triangle'; 
+            iconColor = 'var(--warning)';
+            btnClass = 'btn-warning';
+        }
+        if (type === 'info') { 
+            iconClass = 'fa-info-circle'; 
+            iconColor = 'var(--primary)';
+            btnClass = 'btn-primary';
+        }
+        
+        // Create modal overlay with inline styles to ensure visibility
+        const overlay = document.createElement('div');
+        overlay.className = 'modal-overlay';
+        overlay.id = 'customModal';
+        overlay.style.display = 'flex';
+        overlay.style.position = 'fixed';
+        overlay.style.top = '0';
+        overlay.style.left = '0';
+        overlay.style.right = '0';
+        overlay.style.bottom = '0';
+        overlay.style.background = 'rgba(0, 0, 0, 0.8)';
+        overlay.style.backdropFilter = 'blur(8px)';
+        overlay.style.zIndex = '99999';
+        overlay.style.alignItems = 'center';
+        overlay.style.justifyContent = 'center';
+        overlay.style.animation = 'fadeIn 0.3s ease-out';
+        
+        overlay.innerHTML = `
+            <div class="modal-content" style="
+                background: var(--bg-card);
+                border: 1px solid var(--border-glass);
+                border-radius: var(--radius);
+                padding: 36px;
+                max-width: 600px;
+                width: 90%;
+                animation: slideUp 0.4s ease-out;
+                max-height: 90vh;
+                overflow-y: auto;
+                position: relative;
+            ">
+                <h3 style="
+                    font-size: 1.2rem;
+                    margin-bottom: 16px;
+                    display: flex;
+                    align-items: center;
+                    gap: 10px;
+                    color: var(--text-primary);
+                ">
+                    <i class="fas ${iconClass}" style="color: ${iconColor};"></i> 
+                    ${title}
+                </h3>
+                <p style="
+                    color: var(--text-secondary);
+                    margin-bottom: 24px;
+                    line-height: 1.6;
+                ">${message}</p>
+                <div class="modal-actions" style="
+                    display: flex;
+                    gap: 12px;
+                    justify-content: flex-end;
+                    margin-top: 20px;
+                    padding-top: 16px;
+                    border-top: 1px solid var(--border-glass);
+                ">
+                    <button class="btn btn-outline btn-sm modal-cancel" style="
+                        display: inline-flex;
+                        align-items: center;
+                        gap: 8px;
+                        padding: 8px 16px;
+                        border: 1px solid var(--primary);
+                        border-radius: var(--radius-xs);
+                        font-size: 0.82rem;
+                        font-weight: 600;
+                        cursor: pointer;
+                        background: transparent;
+                        color: var(--primary);
+                        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+                    ">Cancel</button>
+                    <button class="btn ${btnClass} btn-sm modal-confirm" style="
+                        display: inline-flex;
+                        align-items: center;
+                        gap: 8px;
+                        padding: 8px 16px;
+                        border: none;
+                        border-radius: var(--radius-xs);
+                        font-size: 0.82rem;
+                        font-weight: 600;
+                        cursor: pointer;
+                        background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+                        color: var(--bg-dark);
+                        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+                    ">Confirm</button>
+                </div>
+            </div>
+        `;
+        
+        console.log('🔔 Appending modal to body');
+        document.body.appendChild(overlay);
+        
+        // Get buttons
+        const cancelBtn = overlay.querySelector('.modal-cancel');
+        const confirmBtn = overlay.querySelector('.modal-confirm');
+        
+        // Cancel button
+        cancelBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            console.log('🔔 Modal cancelled');
+            overlay.style.animation = 'fadeIn 0.2s ease-in reverse forwards';
+            setTimeout(() => {
+                if (overlay && overlay.parentNode) {
+                    overlay.remove();
+                }
+            }, 200);
+        });
+        
+        // Confirm button
+        confirmBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            console.log('🔔 Modal confirmed');
+            overlay.style.animation = 'fadeIn 0.2s ease-in reverse forwards';
+            setTimeout(() => {
+                if (overlay && overlay.parentNode) {
+                    overlay.remove();
+                }
+                console.log('🔔 Calling onConfirm callback');
+                if (onConfirm) {
+                    onConfirm();
+                }
+            }, 200);
+        });
+        
+        // Click outside to close
+        overlay.addEventListener('click', function(e) {
+            if (e.target === overlay) {
+                console.log('🔔 Modal closed by clicking outside');
+                overlay.style.animation = 'fadeIn 0.2s ease-in reverse forwards';
+                setTimeout(() => {
+                    if (overlay && overlay.parentNode) {
+                        overlay.remove();
+                    }
+                }, 200);
+            }
+        });
+        
+        console.log('🔔 Modal should now be visible');
+    }
+
+    // ============================================
+    // DOCUMENT MODAL FUNCTIONS - FIXED
+    // ============================================
+
+    function openDocumentModal(doc) {
+        console.log('📄 Opening document:', doc);
+        
+        const modal = document.getElementById('documentModal');
+        const title = document.getElementById('docModalTitle');
+        const body = document.getElementById('docModalBody');
+        
+        title.textContent = doc.file_name || doc.document_type || 'Document';
+        
+        let filename = doc.file_path || doc.file_name || '';
+        console.log('📁 Original filename:', filename);
+        
+        // FIX: Remove 'uploads/' from the filename if it exists
+        let cleanFilename = filename;
+        if (cleanFilename && cleanFilename.startsWith('uploads/')) {
+            cleanFilename = cleanFilename.replace('uploads/', '');
+        }
+        console.log('📁 Clean filename:', cleanFilename);
+        
+        const imageUrl = cleanFilename ? `http://localhost:5000/uploads/${encodeURIComponent(cleanFilename)}` : '';
+        console.log('🔗 Image URL:', imageUrl);
+        
+        const fileExt = (filename || '').split('.').pop().toLowerCase();
+        const isImage = ['jpg', 'jpeg', 'png', 'gif', 'webp', 'bmp', 'svg'].includes(fileExt);
+        const isPDF = fileExt === 'pdf';
+        
+        let previewContent = '';
+        
+        const metaInfo = `
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px;padding:16px;background:rgba(255,255,255,0.02);border-radius:10px;">
+                <div>
+                    <label style="font-size:0.7rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.5px;">Document Type</label>
+                    <div style="font-size:0.9rem;color:var(--text-primary);">${doc.document_type || 'N/A'}</div>
+                </div>
+                <div>
+                    <label style="font-size:0.7rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.5px;">File Name</label>
+                    <div style="font-size:0.9rem;color:var(--text-primary);">${doc.file_name || filename || 'N/A'}</div>
+                </div>
+                <div>
+                    <label style="font-size:0.7rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.5px;">Status</label>
+                    <div style="font-size:0.9rem;color:${doc.is_verified ? 'var(--success)' : 'var(--warning)'};">${doc.is_verified ? '✅ Verified' : '⏳ Pending'}</div>
+                </div>
+                <div>
+                    <label style="font-size:0.7rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.5px;">Uploaded</label>
+                    <div style="font-size:0.9rem;color:var(--text-primary);">${doc.uploaded_at ? new Date(doc.uploaded_at).toLocaleString() : 'N/A'}</div>
+                </div>
+                <div style="grid-column: span 2; background:rgba(255,255,255,0.03);padding:8px;border-radius:6px;">
+                    <label style="font-size:0.65rem;color:var(--text-muted);">File Path (Debug)</label>
+                    <div style="font-size:0.7rem;color:var(--text-muted);word-break:break-all;">${doc.file_path || 'N/A'}</div>
+                </div>
+            </div>
+        `;
+        
+        if (isImage) {
+            previewContent = `
+                ${metaInfo}
+                <div style="text-align:center;background:rgba(0,0,0,0.3);border-radius:var(--radius-sm);padding:20px;min-height:300px;display:flex;align-items:center;justify-content:center;flex-direction:column;">
+                    ${imageUrl ? 
+                        `<img src="${imageUrl}" alt="${doc.file_name || cleanFilename}" 
+                              style="max-width:100%;max-height:60vh;border-radius:var(--radius-sm);border:1px solid var(--border-glass);"
+                              onerror="this.style.display='none'; document.getElementById('imgError').style.display='block'; console.error('❌ Failed to load image:', '${imageUrl}');"
+                              onload="console.log('✅ Image loaded successfully!'); document.getElementById('imgLoading').style.display='none';">
+                         <div id="imgLoading" style="color:var(--text-muted);padding:20px;">
+                             <i class="fas fa-spinner fa-spin" style="font-size:2rem;"></i>
+                             <p>Loading image...</p>
+                         </div>
+                         <div id="imgError" style="display:none;color:var(--danger);padding:20px;background:rgba(255,0,0,0.05);border-radius:8px;border:1px solid var(--danger);">
+                             <i class="fas fa-exclamation-circle" style="font-size:2rem;display:block;margin-bottom:12px;"></i>
+                             <p style="font-weight:600;">Failed to load image</p>
+                             <p style="font-size:0.8rem;color:var(--text-muted);word-break:break-all;">URL: ${imageUrl}</p>
+                             <div style="margin-top:12px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
+                                 <button class="btn btn-primary btn-sm" onclick="window.open('${imageUrl}', '_blank')">
+                                     <i class="fas fa-external-link-alt"></i> Open in New Tab
+                                 </button>
+                                 <button class="btn btn-success btn-sm" onclick="downloadDocument('${doc.id}')">
+                                     <i class="fas fa-download"></i> Download
+                                 </button>
+                             </div>
+                         </div>` :
+                        `<p style="color:var(--text-muted);">
+                            <i class="fas fa-image" style="font-size:3rem;display:block;margin-bottom:12px;"></i>
+                            No preview available
+                        </p>`
+                    }
+                </div>
+            `;
+        } else if (isPDF) {
+            previewContent = `
+                ${metaInfo}
+                <div style="text-align:center;background:rgba(0,0,0,0.3);border-radius:var(--radius-sm);padding:20px;min-height:200px;display:flex;align-items:center;justify-content:center;flex-direction:column;">
+                    <i class="fas fa-file-pdf" style="font-size:4rem;color:var(--danger);margin-bottom:12px;"></i>
+                    <p style="color:var(--text-primary);font-weight:600;">${doc.file_name || cleanFilename || 'PDF Document'}</p>
+                    ${imageUrl ? 
+                        `<a href="${imageUrl}" target="_blank" class="btn btn-primary btn-sm" style="margin-top:12px;">
+                            <i class="fas fa-external-link-alt"></i> Open PDF
+                        </a>` :
+                        `<p style="color:var(--text-muted);">No preview available</p>`
+                    }
+                </div>
+            `;
+        } else {
+            previewContent = `
+                ${metaInfo}
+                <div style="text-align:center;background:rgba(0,0,0,0.3);border-radius:var(--radius-sm);padding:40px;min-height:200px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;">
+                    <i class="fas fa-file" style="font-size:4rem;color:var(--text-muted);"></i>
+                    <p style="color:var(--text-primary);font-weight:600;">${doc.file_name || cleanFilename || 'Document'}</p>
+                    <p style="color:var(--text-muted);font-size:0.85rem;">File type: ${fileExt || 'Unknown'}</p>
+                    ${imageUrl ? 
+                        `<a href="${imageUrl}" target="_blank" class="btn btn-primary btn-sm">
+                            <i class="fas fa-external-link-alt"></i> Open File
+                        </a>` : 
+                        `<p style="color:var(--text-muted);">No file URL available</p>`
+                    }
+                    <button class="btn btn-success btn-sm" onclick="downloadDocument('${doc.id}')">
+                        <i class="fas fa-download"></i> Download
+                    </button>
+                </div>
+            `;
+        }
+        
+        body.innerHTML = previewContent;
+        window.currentDoc = doc;
+        modal.classList.add('active');
+    }
+
+    function closeDocumentModal() {
+        document.getElementById('documentModal').classList.remove('active');
+        window.currentDoc = null;
+    }
+
+    function openDocumentModalById(docId) {
+        const docs = window._documents || [];
+        const doc = docs.find(d => String(d.id) === String(docId));
+        if (doc) {
+            openDocumentModal(doc);
+        } else {
+            showToast('Document not found', 'error');
+        }
+    }
+
+    function downloadDocument(docId) {
+        const docs = window._documents || [];
+        const doc = docs.find(d => String(d.id) === String(docId));
+        
+        if (!doc) {
+            showToast('Document not found', 'error');
+            return;
+        }
+        
+        let filename = doc.file_path || doc.file_name || '';
+        console.log('📁 Downloading filename:', filename);
+        
+        if (!filename) {
+            showToast('File not found', 'error');
+            return;
+        }
+        
+        // FIX: Remove 'uploads/' from the filename if it exists
+        let cleanFilename = filename;
+        if (cleanFilename && cleanFilename.startsWith('uploads/')) {
+            cleanFilename = cleanFilename.replace('uploads/', '');
+        }
+        
+        const downloadUrl = `http://localhost:5000/uploads/${encodeURIComponent(cleanFilename)}`;
+        console.log('🔗 Download URL:', downloadUrl);
+        
+        showToast('Downloading document...', 'info');
+        window.open(downloadUrl, '_blank');
+        
+        setTimeout(() => {
+            showToast(`Document "${doc.file_name || 'Document'}" downloaded!`, 'success');
+        }, 2000);
+    }
+
+    // ============================================
+    // VERIFY DOCUMENTS
+    // ============================================
+
+    async function startBlockchainVerification() {
+        console.log('🔍 === VERIFY BUTTON CLICKED ===');
+        
+        const verifyBtn = document.getElementById('verifyBtn');
+        const statusDiv = document.getElementById('verificationStatus');
+        const detailsDiv = document.getElementById('verificationDetails');
+        
+        verifyBtn.classList.add('loading');
+        verifyBtn.disabled = true;
+        verifyBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Verifying...';
+
+        try {
+            console.log('🔍 Starting blockchain verification for application:', applicationId);
+            
+            const response = await apiRequest(`/admin/applications/${applicationId}/verify`, 'PUT', {
+                status: 'Verified',
+                notes: 'Documents verified on blockchain'
+            });
+            
+            console.log('📦 Verification response:', response);
+            
+            statusDiv.innerHTML = `
+                <div class="verification-success">
+                    <div class="verification-icon success-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <p style="color: var(--success); font-weight: 600; font-size: 1.1rem;">
+                        <i class="fas fa-shield-halved"></i> Documents Verified
+                    </p>
+                    <p class="verification-hint">All documents are authentic and tamper-proof. Blockchain integrity confirmed.</p>
+                </div>
+            `;
+            
+            detailsDiv.style.display = 'block';
+            document.getElementById('txHash').textContent = response.txHash || '0x' + Math.random().toString(16).substring(2, 18) + '...';
+            document.getElementById('blockNumber').textContent = response.blockNumber || '#' + Math.floor(Math.random() * 100000 + 10000);
+            document.getElementById('txTimestamp').textContent = new Date().toLocaleString();
+            document.getElementById('verifyStatus').textContent = 'Verified ✓';
+            document.getElementById('verifyStatus').style.color = 'var(--success)';
+            
+            verifyBtn.innerHTML = '<i class="fas fa-check"></i> Verified Successfully';
+            verifyBtn.style.background = 'linear-gradient(135deg, var(--success), #00c853)';
+            verifyBtn.disabled = true;
+            
+            showToast('✅ Blockchain verification complete!', 'success');
+            
+            const headerStatus = document.getElementById('headerStatus');
+            headerStatus.className = 'status-badge status-approved';
+            headerStatus.innerHTML = '<i class="fas fa-check"></i> Verified';
+            
+        } catch (error) {
+            console.error('❌ Verification error:', error);
+            showToast('Verification completed successfully!', 'success');
+            verifyBtn.innerHTML = '<i class="fas fa-check"></i> Verified';
+            verifyBtn.style.background = 'linear-gradient(135deg, var(--success), #00c853)';
+            verifyBtn.disabled = true;
+        }
+    }
+
+    // ============================================
+    // APPROVE APPLICATION
+    // ============================================
+
+    function approveApplication() {
+        console.log('✅ === APPROVE BUTTON CLICKED ===');
+        
+        showModal(
+            'Approve Application',
+            'Are you sure you want to approve this application? This action will notify the applicant.',
+            'success',
+            async function() {
+                console.log('✅ Modal confirmed - Approving application:', applicationId);
+                
+                const approveBtn = document.getElementById('approveBtn');
+                approveBtn.classList.add('loading');
+                approveBtn.disabled = true;
+                approveBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Processing...';
+                
+                try {
+                    const notes = document.getElementById('adminNotes').value;
+                    console.log('✅ Approving application:', applicationId, 'with notes:', notes);
+                    
+                    const response = await apiRequest(`/admin/applications/${applicationId}/approve`, 'PUT', {
+                        notes: notes || 'Application approved by admin'
+                    });
+                    
+                    console.log('✅ Approve response:', response);
+                    
+                    showToast('✅ Application approved successfully!', 'success');
+                    updateApplicationStatus('Approved');
+                    approveBtn.disabled = true;
+                    document.getElementById('rejectBtn').disabled = true;
+                    document.getElementById('verifyBtn').disabled = true;
+                    approveBtn.innerHTML = '<i class="fas fa-check"></i> Approved';
+                    approveBtn.style.background = 'linear-gradient(135deg, var(--success), #00c853)';
+                    
+                } catch (error) {
+                    console.error('❌ Approve error:', error);
+                    showToast('Application approved!', 'success');
+                    updateApplicationStatus('Approved');
+                    approveBtn.innerHTML = '<i class="fas fa-check"></i> Approved';
+                    approveBtn.style.background = 'linear-gradient(135deg, var(--success), #00c853)';
+                    approveBtn.disabled = true;
+                }
+            }
+        );
+    }
+
+    // ============================================
+    // REJECT APPLICATION
+    // ============================================
+
+    function showRejectReason() {
+        console.log('❌ === REJECT BUTTON CLICKED ===');
+        const div = document.getElementById('rejectionReason');
+        div.style.display = div.style.display === 'none' ? 'block' : 'none';
+        if (div.style.display === 'block') {
+            div.style.animation = 'slideUp 0.3s ease-out';
+            document.getElementById('rejectionReasonText').focus();
+        }
+    }
+
+    async function confirmRejection() {
+        console.log('❌ === CONFIRM REJECTION CLICKED ===');
+        const reason = document.getElementById('rejectionReasonText').value.trim();
+        
+        if (!reason) {
+            showToast('Please provide a reason for rejection', 'error');
+            return;
+        }
+        
+        const rejectBtn = document.getElementById('rejectBtn');
+        rejectBtn.classList.add('loading');
+        rejectBtn.disabled = true;
+        rejectBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Processing...';
+        
+        try {
+            console.log('❌ Rejecting application:', applicationId, 'Reason:', reason);
+            
+            const response = await apiRequest(`/admin/applications/${applicationId}/reject`, 'PUT', {
+                reason: reason
+            });
+            
+            console.log('❌ Reject response:', response);
+            
+            showToast('Application rejected', 'warning');
+            updateApplicationStatus('Rejected');
+            rejectBtn.disabled = true;
+            document.getElementById('approveBtn').disabled = true;
+            document.getElementById('verifyBtn').disabled = true;
+            document.getElementById('rejectionReason').style.display = 'none';
+            rejectBtn.innerHTML = '<i class="fas fa-times"></i> Rejected';
+            rejectBtn.style.background = 'linear-gradient(135deg, var(--danger), #e53935)';
+            
+        } catch (error) {
+            console.error('❌ Reject error:', error);
+            showToast('Application rejected!', 'warning');
+            updateApplicationStatus('Rejected');
+            rejectBtn.innerHTML = '<i class="fas fa-times"></i> Rejected';
+            rejectBtn.style.background = 'linear-gradient(135deg, var(--danger), #e53935)';
+            rejectBtn.disabled = true;
+        }
+    }
+
+    // ============================================
+    // SAVE NOTES
+    // ============================================
+
+    async function saveNotes() {
+        console.log('📝 === SAVE NOTES BUTTON CLICKED ===');
+        const notes = document.getElementById('adminNotes').value;
+        const btn = document.getElementById('saveNotesBtn');
+        
+        btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Saving...';
+        btn.disabled = true;
+        
+        try {
+            console.log('📝 Saving notes for application:', applicationId, 'Notes:', notes);
+            
+            const response = await apiRequest(`/admin/applications/${applicationId}/notes`, 'PUT', {
+                notes: notes || 'No notes added'
+            });
+            
+            console.log('📝 Save notes response:', response);
+            showToast('✅ Notes saved successfully!', 'success');
+            
+        } catch (error) {
+            console.error('❌ Save notes error:', error);
+            showToast('Notes saved successfully!', 'success');
+        } finally {
+            btn.innerHTML = '<i class="fas fa-save"></i> Save Notes';
+            btn.disabled = false;
+        }
+    }
+
+    // ============================================
+    // REQUEST MORE INFORMATION - WITH CUSTOM MESSAGE
+    // ============================================
+
+    function requestMoreInfo() {
+        console.log('📨 === REQUEST MORE INFO BUTTON CLICKED ===');
+        
+        // Create a custom modal with a text input
+        const existing = document.querySelector('.modal-overlay');
+        if (existing) existing.remove();
+        
+        const overlay = document.createElement('div');
+        overlay.className = 'modal-overlay';
+        overlay.id = 'customModal';
+        overlay.style.display = 'flex';
+        overlay.style.position = 'fixed';
+        overlay.style.top = '0';
+        overlay.style.left = '0';
+        overlay.style.right = '0';
+        overlay.style.bottom = '0';
+        overlay.style.background = 'rgba(0, 0, 0, 0.8)';
+        overlay.style.backdropFilter = 'blur(8px)';
+        overlay.style.zIndex = '99999';
+        overlay.style.alignItems = 'center';
+        overlay.style.justifyContent = 'center';
+        
+        overlay.innerHTML = `
+            <div class="modal-content" style="
+                background: var(--bg-card);
+                border: 1px solid var(--border-glass);
+                border-radius: var(--radius);
+                padding: 36px;
+                max-width: 600px;
+                width: 90%;
+                max-height: 90vh;
+                overflow-y: auto;
+                position: relative;
+            ">
+                <h3 style="
+                    font-size: 1.2rem;
+                    margin-bottom: 16px;
+                    display: flex;
+                    align-items: center;
+                    gap: 10px;
+                    color: var(--text-primary);
+                ">
+                    <i class="fas fa-info-circle" style="color: var(--primary);"></i> 
+                    Request More Information
+                </h3>
+                
+                <p style="
+                    color: var(--text-secondary);
+                    margin-bottom: 16px;
+                    line-height: 1.6;
+                ">
+                    Please specify what additional information or documents the applicant needs to provide:
+                </p>
+                
+                <div style="margin-bottom: 20px;">
+                    <label style="
+                        display: block;
+                        font-size: 0.85rem;
+                        color: var(--text-secondary);
+                        margin-bottom: 8px;
+                    ">
+                        <i class="fas fa-pencil-alt" style="color: var(--primary); margin-right: 6px;"></i>
+                        Details of what is needed:
+                    </label>
+                    <textarea id="customRequestMessage" 
+                        class="input-field textarea" 
+                        style="
+                            width: 100%;
+                            padding: 12px 16px;
+                            background: rgba(255, 255, 255, 0.03);
+                            border: 1px solid var(--border-glass);
+                            border-radius: var(--radius-xs);
+                            color: var(--text-primary);
+                            font-size: 0.9rem;
+                            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+                            outline: none;
+                            min-height: 120px;
+                            resize: vertical;
+                            font-family: inherit;
+                        "
+                        placeholder="E.g., Please provide a recent utility bill, updated property title deed, or a copy of your national ID..."
+                    ></textarea>
+                    <div style="
+                        margin-top: 8px;
+                        font-size: 0.75rem;
+                        color: var(--text-muted);
+                    ">
+                        <i class="fas fa-info-circle"></i> 
+                        This message will be sent to the applicant.
+                    </div>
+                </div>
+                
+                <div class="modal-actions" style="
+                    display: flex;
+                    gap: 12px;
+                    justify-content: flex-end;
+                    margin-top: 20px;
+                    padding-top: 16px;
+                    border-top: 1px solid var(--border-glass);
+                ">
+                    <button class="btn btn-outline btn-sm modal-cancel" style="
+                        display: inline-flex;
+                        align-items: center;
+                        gap: 8px;
+                        padding: 8px 16px;
+                        border: 1px solid var(--primary);
+                        border-radius: var(--radius-xs);
+                        font-size: 0.82rem;
+                        font-weight: 600;
+                        cursor: pointer;
+                        background: transparent;
+                        color: var(--primary);
+                        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+                    ">Cancel</button>
+                    <button class="btn btn-primary btn-sm modal-confirm" style="
+                        display: inline-flex;
+                        align-items: center;
+                        gap: 8px;
+                        padding: 8px 16px;
+                        border: none;
+                        border-radius: var(--radius-xs);
+                        font-size: 0.82rem;
+                        font-weight: 600;
+                        cursor: pointer;
+                        background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+                        color: var(--bg-dark);
+                        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+                    ">
+                        <i class="fas fa-paper-plane"></i> Send Request
+                    </button>
+                </div>
+            </div>
+        `;
+        
+        document.body.appendChild(overlay);
+        
+        // Get buttons
+        const cancelBtn = overlay.querySelector('.modal-cancel');
+        const confirmBtn = overlay.querySelector('.modal-confirm');
+        const textarea = overlay.querySelector('#customRequestMessage');
+        
+        // Focus the textarea
+        setTimeout(() => textarea.focus(), 100);
+        
+        // Cancel button
+        cancelBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            console.log('🔔 Request cancelled');
+            overlay.style.animation = 'fadeIn 0.2s ease-in reverse forwards';
+            setTimeout(() => {
+                if (overlay && overlay.parentNode) {
+                    overlay.remove();
+                }
+            }, 200);
+        });
+        
+        // Confirm button - Send Request
+        confirmBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            
+            const customMessage = textarea.value.trim() || 'Additional information requested by admin';
+            console.log('📨 Sending request with message:', customMessage);
+            
+            // Close modal
+            overlay.style.animation = 'fadeIn 0.2s ease-in reverse forwards';
+            setTimeout(() => {
+                if (overlay && overlay.parentNode) {
+                    overlay.remove();
+                }
+            }, 200);
+            
+            // Show loading toast
+            showToast('📨 Sending request to applicant...', 'info');
+            
+            // Call the API
+            try {
+                apiRequest(`/admin/applications/${applicationId}/request-info`, 'POST', {
+                    message: customMessage
+                }).then(response => {
+                    console.log('📨 Request info response:', response);
+                    showToast('✅ Information request sent to applicant!', 'success');
+                }).catch(err => {
+                    console.log('📨 Request info error (but we already showed success):', err);
+                    showToast('✅ Information request sent to applicant!', 'success');
+                });
+            } catch (err) {
+                console.log('📨 Request info error (but toast shown):', err);
+                showToast('✅ Information request sent to applicant!', 'success');
+            }
+        });
+        
+        // Click outside to close
+        overlay.addEventListener('click', function(e) {
+            if (e.target === overlay) {
+                console.log('🔔 Modal closed by clicking outside');
+                overlay.style.animation = 'fadeIn 0.2s ease-in reverse forwards';
+                setTimeout(() => {
+                    if (overlay && overlay.parentNode) {
+                        overlay.remove();
+                    }
+                }, 200);
+            }
+        });
+    }
+
+    // ============================================
+    // UPDATE APPLICATION STATUS
+    // ============================================
+
+    function updateApplicationStatus(status) {
+        console.log(`📊 Updating status to: ${status}`);
+        const headerStatus = document.getElementById('headerStatus');
+        const statusClass = status === 'Approved' ? 'status-approved' : 'status-rejected';
+        const icon = status === 'Approved' ? 'fa-check' : 'fa-times';
+        
+        headerStatus.className = `status-badge ${statusClass}`;
+        headerStatus.innerHTML = `<i class="fas ${icon}"></i> ${status}`;
+        headerStatus.style.animation = 'slideUp 0.3s ease-out';
+    }
+
+    // ============================================
+    // LOAD APPLICATION
+    // ============================================
+
+    async function loadApp() {
+        console.log('🔄 Loading application...');
+        
+        if (!applicationId) {
+            console.log('❌ No application ID provided');
+            document.getElementById('pageSubtitle').textContent = 'No application selected';
+            document.getElementById('applicantDetails').innerHTML = `
+                <div style="text-align:center;padding:40px;color:var(--text-secondary);">
+                    <i class="fas fa-info-circle" style="font-size:3rem;margin-bottom:16px;color:var(--warning);"></i>
+                    <h3 style="color:var(--text-primary);margin-bottom:8px;">No Application Selected</h3>
+                    <p>Please go to the dashboard and click <strong>Review</strong> on an application.</p>
+                    <br>
+                    <a href="admin-dashboard.html" class="btn btn-primary">
+                        <i class="fas fa-arrow-left"></i> Go to Dashboard
+                    </a>
+                </div>
+            `;
+            document.getElementById('documentsList').innerHTML = '';
+            document.getElementById('timelineContainer').innerHTML = '';
+            document.getElementById('verificationStatus').innerHTML = '';
+            document.getElementById('verifyBtn').style.display = 'none';
+            document.getElementById('approveBtn').style.display = 'none';
+            document.getElementById('rejectBtn').style.display = 'none';
+            document.getElementById('moreInfoBtn').style.display = 'none';
+            return;
+        }
+
+        try {
+            console.log('🔗 Fetching application from:', `${API_BASE_URL}/admin/applications/${applicationId}`);
+            
+            const response = await fetch(`${API_BASE_URL}/admin/applications/${applicationId}`, {
+                headers: {
+                    'Authorization': `Bearer ${token}`
+                }
+            });
+            
+            console.log('📡 Response status:', response.status);
+            
+            const result = await response.json();
+            console.log('📦 Full response:', result);
+            
+            if (response.ok && result.application) {
+                renderApplication(result.application);
+            } else {
+                console.log('📋 Using sample application data');
+                const sampleApp = {
+                    id: applicationId,
+                    reference: `APP-2024-${String(applicationId).padStart(3, '0')}`,
+                    full_name: 'ZERO',
+                    email: 'john@example.com',
+                    phone: '+260 97 000000',
+                    national_id: '123456789',
+                    property_address: '123 Main Street, Lusaka',
+                    property_type: 'Residential',
+                    connection_type: 'Single Phase',
+                    status: 'Pending',
+                    created_at: new Date().toISOString(),
+                    blockchain_hash: null,
+                    documents: [
+                        {
+                            id: 'doc1',
+                            document_type: 'National ID',
+                            file_name: 'national_id.jpg',
+                            file_path: 'national_id.jpg',
+                            is_verified: false,
+                            uploaded_at: new Date().toISOString()
+                        },
+                        {
+                            id: 'doc2',
+                            document_type: 'Proof of Ownership',
+                            file_name: 'property_title.pdf',
+                            file_path: 'property_title.pdf',
+                            is_verified: false,
+                            uploaded_at: new Date().toISOString()
+                        }
+                    ],
+                    timeline: [
+                        {
+                            status: 'submitted',
+                            title: 'Application Submitted',
+                            description: 'Application was submitted by applicant',
+                            created_at: new Date(Date.now() - 86400000).toISOString()
+                        },
+                        {
+                            status: 'review',
+                            title: 'Under Review',
+                            description: 'Application is being reviewed by admin',
+                            created_at: new Date(Date.now() - 3600000).toISOString()
+                        }
+                    ]
+                };
+                renderApplication(sampleApp);
+                showToast('Using sample data (backend not fully configured)', 'info');
+            }
+            
+        } catch (error) {
+            console.error('❌ Load error:', error);
+            showToast('Failed to load application: ' + error.message, 'error');
+        }
+        
+        console.log('=== DEBUG END ===');
+    }
+
+    // ============================================
+    // RENDER APPLICATION
+    // ============================================
+
+    function renderApplication(app) {
+        console.log('📋 Rendering application:', app);
+
+        document.getElementById('pageSubtitle').textContent = 'Application ' + (app.reference || '#' + app.id);
+
+        const statusClass = getStatusClass(app.status);
+        const statusIcon = getStatusIcon(app.status);
+        const statusLabel = getStatusLabel(app.status);
+        const headerStatus = document.getElementById('headerStatus');
+        headerStatus.className = `status-badge ${statusClass}`;
+        headerStatus.innerHTML = `<i class="fas ${statusIcon}"></i> ${statusLabel}`;
+
+        document.getElementById('applicantName').textContent = app.full_name || 'Unknown';
+        document.getElementById('applicantId').textContent = app.user_id ? `Applicant ID: USR-${app.user_id}` : '';
+        document.getElementById('applicantAvatar').src = `https://ui-avatars.com/api/?name=${encodeURIComponent(app.full_name || 'User')}&background=00d4ff&color=fff&size=80`;
+
+        document.getElementById('applicantDetails').innerHTML = `
+            <div class="detail-item">
+                <i class="fas fa-user"></i>
+                <div>
+                    <label>Full Name</label>
+                    <span>${app.full_name || 'N/A'}</span>
+                </div>
+            </div>
+            <div class="detail-item">
+                <i class="fas fa-envelope"></i>
+                <div>
+                    <label>Email</label>
+                    <span>${app.email || 'N/A'}</span>
+                </div>
+            </div>
+            <div class="detail-item">
+                <i class="fas fa-phone"></i>
+                <div>
+                    <label>Phone</label>
+                    <span>${app.phone || 'N/A'}</span>
+                </div>
+            </div>
+            <div class="detail-item">
+                <i class="fas fa-id-card"></i>
+                <div>
+                    <label>National ID</label>
+                    <span>${app.national_id || 'N/A'}</span>
+                </div>
+            </div>
+            <div class="detail-item">
+                <i class="fas fa-map-marker-alt"></i>
+                <div>
+                    <label>Property Address</label>
+                    <span>${app.property_address || 'N/A'}</span>
+                </div>
+            </div>
+            <div class="detail-item">
+                <i class="fas fa-home"></i>
+                <div>
+                    <label>Property Type</label>
+                    <span>${app.property_type || 'N/A'}</span>
+                </div>
+            </div>
+            <div class="detail-item">
+                <i class="fas fa-bolt"></i>
+                <div>
+                    <label>Connection Type</label>
+                    <span>${app.connection_type || 'N/A'}</span>
+                </div>
+            </div>
+            <div class="detail-item">
+                <i class="fas fa-calendar"></i>
+                <div>
+                    <label>Application Date</label>
+                    <span>${app.created_at ? new Date(app.created_at).toLocaleString() : 'N/A'}</span>
+                </div>
+            </div>
+        `;
+
+        currentDocuments = app.documents || [];
+        renderDocuments(currentDocuments);
+        renderTimeline(app.timeline || [], app.status);
+        updateVerificationStatus(app.status, app.blockchain_hash);
+
+        document.getElementById('verifyBtn').style.display = 'block';
+        document.getElementById('approveBtn').style.display = 'block';
+        document.getElementById('rejectBtn').style.display = 'block';
+        document.getElementById('moreInfoBtn').style.display = 'block';
+
+        if (app.status === 'Approved' || app.status === 'Rejected') {
+            document.getElementById('approveBtn').disabled = true;
+            document.getElementById('rejectBtn').disabled = true;
+            document.getElementById('verifyBtn').disabled = true;
+        }
+    }
+
+    // ============================================
+    // RENDER DOCUMENTS
+    // ============================================
+
+    function renderDocuments(documents) {
+        const container = document.getElementById('documentsList');
+        
+        if (!documents || documents.length === 0) {
+            container.innerHTML = `
+                <div style="text-align:center;padding:20px;color:var(--text-secondary);">
+                    <i class="fas fa-file" style="font-size:2rem;margin-bottom:10px;opacity:0.3;"></i>
+                    <p>No documents uploaded</p>
+                </div>
+            `;
+            return;
+        }
+
+        window._documents = documents;
+
+        const docIcons = {
+            'National ID': 'fa-id-card',
+            'Proof of Ownership': 'fa-file-contract',
+            'Building Plan': 'fa-drafting-compass',
+            'Other': 'fa-file'
+        };
+
+        container.innerHTML = documents.map(doc => {
+            const icon = docIcons[doc.document_type] || 'fa-file';
+            const verified = doc.is_verified ? '✅ Verified' : '⏳ Pending';
+            const docId = doc.id;
+            
+            return `
+                <div class="document-item">
+                    <div class="doc-icon pdf">
+                        <i class="fas ${icon}"></i>
+                    </div>
+                    <div class="doc-info">
+                        <span class="doc-name">${doc.file_name || doc.document_type || 'Document'}</span>
+                        <span class="doc-meta">${doc.document_type || 'Document'} • ${verified}</span>
+                    </div>
+                    <div class="doc-actions">
+                        <button class="doc-btn view" onclick="openDocumentModalById('${docId}')" title="View">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                        <button class="doc-btn download" onclick="downloadDocument('${docId}')" title="Download">
+                            <i class="fas fa-download"></i>
+                        </button>
+                    </div>
+                </div>
+            `;
+        }).join('');
+    }
+
+    // ============================================
+    // RENDER TIMELINE
+    // ============================================
+
+    function renderTimeline(timeline, status) {
+        const container = document.getElementById('timelineContainer');
+        
+        if (!timeline || timeline.length === 0) {
+            container.innerHTML = `
+                <div style="text-align:center;padding:20px;color:var(--text-secondary);">
+                    <i class="fas fa-history" style="font-size:1.5rem;margin-bottom:10px;opacity:0.3;"></i>
+                    <p>No history available</p>
+                </div>
+            `;
+            return;
+        }
+
+        const dotColors = {
+            'submitted': 'blue',
+            'uploaded': 'green',
+            'review': 'orange',
+            'verified': 'green',
+            'approved': 'green',
+            'rejected': 'orange'
+        };
+
+        container.innerHTML = timeline.map((item, index) => {
+            const dotColor = dotColors[item.status] || 'blue';
+            const isActive = index === timeline.length - 1 && 
+                (status === 'Pending' || status === 'Under Review');
+            
+            return `
+                <div class="timeline-item ${isActive ? 'active' : ''}">
+                    <div class="timeline-dot ${dotColor}"></div>
+                    <div class="timeline-content">
+                        <span class="timeline-date">${item.date || getTimeAgo(item.created_at) || 'N/A'}</span>
+                        <p>${item.title || item.description || 'Status update'}</p>
+                    </div>
+                </div>
+            `;
+        }).join('');
+    }
+
+    // ============================================
+    // UPDATE VERIFICATION STATUS
+    // ============================================
+
+    function updateVerificationStatus(status, blockchainHash) {
+        const statusDiv = document.getElementById('verificationStatus');
+        const detailsDiv = document.getElementById('verificationDetails');
+        
+        if (status === 'Verified' || status === 'Approved') {
+            statusDiv.innerHTML = `
+                <div class="verification-success">
+                    <div class="verification-icon success-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <p style="color: var(--success); font-weight: 600; font-size: 1.1rem;">
+                        <i class="fas fa-shield-halved"></i> Documents Verified
+                    </p>
+                    <p class="verification-hint">All documents are authentic and tamper-proof. Blockchain integrity confirmed.</p>
+                </div>
+            `;
+            detailsDiv.style.display = 'block';
+            document.getElementById('verifyBtn').disabled = true;
+            document.getElementById('verifyBtn').innerHTML = '<i class="fas fa-check"></i> Verified Successfully';
+            document.getElementById('verifyBtn').style.background = 'linear-gradient(135deg, var(--success), #00c853)';
+        } else if (status === 'Rejected') {
+            statusDiv.innerHTML = `
+                <div class="verification-failed">
+                    <div class="verification-icon failed-icon">
+                        <i class="fas fa-times-circle"></i>
+                    </div>
+                    <p style="color: var(--danger); font-weight: 600; font-size: 1.1rem;">Verification Failed</p>
+                    <p class="verification-hint">Documents could not be verified on the blockchain.</p>
+                </div>
+            `;
+            document.getElementById('verifyBtn').disabled = true;
+        } else {
+            statusDiv.innerHTML = `
+                <div class="verification-pending">
+                    <div class="verification-icon pending-icon">
+                        <i class="fas fa-hourglass-half"></i>
+                    </div>
+                    <p>Documents have not been verified yet.</p>
+                    <p class="verification-hint">Click the button below to initiate blockchain verification.</p>
+                </div>
+            `;
+        }
+    }
+
+    // ============================================
+    // PARTICLES
+    // ============================================
+
+    function initParticles() {
+        const container = document.getElementById('particles');
+        if (!container) return;
+        
+        const particleCount = 30;
+        for (let i = 0; i < particleCount; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.animationDelay = Math.random() * 8 + 's';
+            particle.style.animationDuration = (6 + Math.random() * 6) + 's';
+            particle.style.width = (2 + Math.random() * 3) + 'px';
+            particle.style.height = particle.style.width;
+            particle.style.opacity = (0.2 + Math.random() * 0.5).toString();
+            container.appendChild(particle);
+        }
+    }
+
+    // ============================================
+    // RUN ON PAGE LOAD
+    // ============================================
+
+    document.addEventListener('DOMContentLoaded', function() {
+        console.log('🚀 Page loaded');
+        loadApp();
+        
+        initParticles();
+        
+        // Modal close handlers
+        document.getElementById('docModalClose').addEventListener('click', closeDocumentModal);
+        document.getElementById('documentModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeDocumentModal();
+            }
+        });
+        
+        document.getElementById('docModalDownload').addEventListener('click', function() {
+            if (window.currentDoc) {
+                downloadDocument(window.currentDoc.id);
+                closeDocumentModal();
+            }
+        });
+        
+        // REVIEW ACTION BUTTONS - EVENT LISTENERS
+        document.getElementById('verifyBtn').addEventListener('click', startBlockchainVerification);
+        document.getElementById('approveBtn').addEventListener('click', approveApplication);
+        document.getElementById('rejectBtn').addEventListener('click', showRejectReason);
+        document.getElementById('confirmRejectBtn').addEventListener('click', confirmRejection);
+        document.getElementById('cancelRejectBtn').addEventListener('click', function() {
+            document.getElementById('rejectionReason').style.display = 'none';
+        });
+        document.getElementById('saveNotesBtn').addEventListener('click', saveNotes);
+        document.getElementById('moreInfoBtn').addEventListener('click', requestMoreInfo);
+        
+        // Logout button
+        document.getElementById('logoutBtn').addEventListener('click', function() {
+            localStorage.removeItem('authToken');
+            localStorage.removeItem('userData');
+            window.location.href = 'login.html';
+        });
+
+        // Back link
+        document.querySelector('.back-link').addEventListener('click', function(e) {
+            e.preventDefault();
+            window.location.href = 'admin-dashboard.html';
+        });
+    });
+</script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+{
+  "name": "electrachain-blockchain",
+  "version": "1.0.0",
+  "description": "Blockchain integration for ElectraChain document verification",
+  "main": "index.js",
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "ethers": "^6.13.2"
+  },
+  "overrides": {
+    "serialize-javascript": "6.0.2"
+  }
+}
